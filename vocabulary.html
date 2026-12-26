@@ -244,5 +244,58 @@ draw();
   rating();
 })();
 </script>
+<script>
+(function () {
+  // ↓↓↓ Apps Script'dan olingan havolani shu qoʻshtirnoq ichiga qoʻying
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbxnoRuFzTsMMIDmRYbo5DKBOkWSWZlQgWk2eSQjzgAjVdKOKtbCJ1RRou0Iq6zWeMENTg/exec";
+
+  const who = () => {
+    try { return JSON.parse(localStorage.getItem("kim")) || "Nomaʼlum"; } catch (e) { return "Nomaʼlum"; }
+  };
+  const topic = () => level === ALL ? "Hammasi" : unit < 0 ? "Barcha soʻzlar" : names()[unit];
+
+  function send(action, word, typed) {
+    if (!SHEET_URL.startsWith("https://")) return;
+    fetch(SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      body: JSON.stringify({
+        name: who(), level: level, topic: topic(), action: action,
+        word: word || "", typed: typed || "",
+        correct: state().ok.length, total: words().length
+      })
+    }).catch(() => {});
+  }
+
+  const oldBegin = begin;
+  begin = function () { send("Testni ochdi"); oldBegin(); };
+
+  const oldCheck = check;
+  check = function () {
+    if (locked || !clean($("inp").value)) return oldCheck();
+    const word = words()[queue[0]][0];
+    const typed = $("inp").value;
+    const before = queue.length;
+    oldCheck();
+    send(queue.length < before ? "Toʻgʻri" : "Xato", word, typed);
+    if (!queue.length) send("Mavzuni tugatdi");
+  };
+  $("bCheck").onclick = check;
+
+  const oldFail = fail;
+  fail = function (text) {
+    if (locked) return;
+    const word = words()[queue[0]][0];
+    oldFail(text);
+    send(text ? "Vaqt tugadi" : "Bilmadi", word);
+  };
+
+  const note = document.createElement("p");
+  note.textContent = "ℹ️ Test natijalari oʻqituvchiga yuboriladi.";
+  note.style.cssText = "font-size:.85rem;opacity:.7";
+  document.querySelector("main").appendChild(note);
+})();
+</script>
 </body>
 </html>
