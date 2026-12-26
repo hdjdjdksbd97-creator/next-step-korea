@@ -255,7 +255,7 @@ draw();
   const topic = () => level === ALL ? "Hammasi" : unit < 0 ? "Barcha soʻzlar" : names()[unit];
 
   function send(action, word, typed) {
-    if (!SHEET_URL.startsWith("https://")) return;
+    if (!SHEET_URL.startsWith("https://script.google.com/macros/s/AKfycbxnoRuFzTsMMIDmRYbo5DKBOkWSWZlQgWk2eSQjzgAjVdKOKtbCJ1RRou0Iq6zWeMENTg/exec")) return;
     fetch(SHEET_URL, {
       method: "POST",
       mode: "no-cors",
