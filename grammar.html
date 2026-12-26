@@ -2,108 +2,276 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Koreys grammatikasi 1A–6B</title>
-<meta name="claude:search" content="O‘zbek tilida koreys grammatikasi darslari va testlari, 1A–6B darajalari. Darsni o‘qib, savollarga javob berasiz, ball to‘playsiz va xatolaringizga AI izohini olasiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koreys Grammatikasi (1A–6B)</title>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2233;--mu:#69708a;--ac:#3b5bdb;--ok:#2b8a3e;--no:#c92a2a;--ln:#dde1ee;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12141c;--card:#1c1f2b;--tx:#e8eaf2;--mu:#9aa1ba;--ac:#8ba2ff;--ok:#69db7c;--no:#ff8787;--ln:#333849;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#12141c;--card:#1c1f2b;--tx:#e8eaf2;--mu:#9aa1ba;--ac:#8ba2ff;--ok:#69db7c;--no:#ff8787;--ln:#333849;color-scheme:dark}
-:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
-main{max-width:720px;margin:auto;padding:16px}
-button,input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 14px}
-button{cursor:pointer}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.l button{display:block;width:100%;text-align:left;margin:8px 0}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;margin:10px 0;white-space:pre-wrap}
-small{color:var(--mu)}h1{font-size:1.4rem}
+:root{--bg:#0f172a;--card:#1e293b;--tx:#f8fafc;--mut:#94a3b8;--ac:#38bdf8;--ok:#22c55e;--no:#ef4444;--bd:#334155}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0;white-space:pre-wrap}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.l{display:grid;gap:8px}
+button{background:#0b1220;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;font-size:14px}
+button:hover{border-color:var(--ac)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+textarea{width:100%;box-sizing:border-box;background:#0b1220;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font-family:inherit}
+h1,h2{margin:8px 0}
+.mut{color:var(--mut);font-size:13px}
 </style>
 </head>
-<body><main><div id="top" class="card"></div><div id="v"></div></main>
+<body>
+<div class="wrap">
+  <div id="top" class="top"></div>
+  <div id="v"></div>
+</div>
 <script>
-const B={
-"1A":"이에요/예요|은/는|이/가 아니에요|에 가다|-아요/어요|을/를|에서|안 (inkor)",
-"1B":"-았/었-|-(으)ㄹ 거예요|-고 싶다|-(으)세요|-지 않다|못|-아서/어서|-(으)ㄹ까요?",
-"2A":"-(으)ㄴ (sifatdosh)|-는 (sifatdosh)|-(으)ㄹ 수 있다|-아야/어야 되다|-(으)니까|-아/어 주다|-(으)러 가다|-(으)면",
-"2B":"-(으)ㄴ 적이 있다|-(으)ㄴ데/는데|-기로 하다|-(으)ㄹ 때|-아도/어도 되다|-(으)면 안 되다|-(으)ㄴ 지|-게 되다",
-"3A":"-(으)ㄹ 텐데|-거든요|-잖아요|-다가|-(으)ㄹ 뻔하다|-았/었으면 좋겠다|-(으)ㄴ/는 편이다|-기 때문에",
-"3B":"-(느)ㄴ다고 하다|-냐고 하다|-자고 하다|-(으)라고 하다|-았/었더니|-(으)ㄹ 만하다|-도록|-는 바람에",
-"4A":"-더라고요|-던|-(으)ㄹ수록|-는 대로|-(으)ㄴ/는 척하다|-길래|-고 말다|-(으)ㄹ 뿐만 아니라",
-"4B":"-는 반면에|-(으)ㄴ/는 셈이다|-다 보니|-다 보면|-(으)ㄹ 지경이다|-느라고|-(으)ㄴ/는 데다가|-기는커녕",
-"5A":"-(으)ㅁ에 따라|-는 한|-(으)ㄹ 리가 없다|-기 마련이다|-(으)로 인해|-다시피|-는가 하면|-(으)ㄹ 따름이다",
-"5B":"-(으)ㄴ/는 이상|-기에 망정이지|-(으)ㄹ 법하다|-고자|-(으)며|-는 데 반해|-(이)야말로|-(으)ㄹ 겸",
-"6A":"-(으)ㄹ지언정|-거니와|-느니|-(으)ㄴ들|-기 십상이다|-(으)ㄹ라치면|-는 마당에|-(이)라고는",
-"6B":"-(으)ㄹ망정|-(느)ㄴ다손 치더라도|-건만|-(으)랴|-기 이를 데 없다|-는 둥 마는 둥|-(으)ㄹ세라|-(으)ㅁ직하다"};
-const $=i=>document.getElementById(i),v=$("v");
+const B = {
+  "1A":"이에요/예요|은/는|이/가 아니에요|에 가다|-아요/어요|을/를|에서|안 (inkor)",
+  "1B":"-았/었-|-(으)ㄹ 거예요|-고 싶다|-(으)세요|-지 않다|못|-아서/어서|-(으)ㄹ까요?",
+  "2A":"-(으)ㄴ (sifatdosh)|-는 (sifatdosh)|-(으)ㄹ 수 있다|-아야/어야 되다|-(으)니까|-아/어 주다|-(으)러 가다|-(으)면",
+  "2B":"-(으)ㄴ 적이 있다|-(으)ㄴ데/는데|-기로 하다|-(으)ㄹ 때|-아도/어도 되다|-(으)면 안 되다|-(으)ㄴ 지|-게 되다",
+  "3A":"-(으)ㄹ 텐데|-거든요|-잖아요|-다가|-(으)ㄹ 뻔하다|-았/었으면 좋겠다|-(으)ㄴ/는 편이다|-기 때문에",
+  "3B":"-(느)ㄴ다고 하다|-냐고 하다|-자고 하다|-(으)라고 하다|-았/었더니|-(으)ㄹ 만하다|-도록|-는 바람에",
+  "4A":"-더라고요|-던|-(으)ㄹ수록|-는 대로|-(으)ㄴ/는 척하다|-길래|-고 말다|-(으)ㄹ 뿐만 아니라",
+  "4B":"-는 반면에|-(으)ㄴ/는 셈이다|-다 보니|-다 보면|-(으)ㄹ 지경이다|-느라고|-(으)ㄴ/는 데다가|-기는커녕",
+  "5A":"-(으)ㅁ에 따라|-는 한|-(으)ㄹ 리가 없다|-기 마련이다|-(으)로 인해|-다시피|-는가 하면|-(으)ㄹ 따름이다",
+  "5B":"-(으)ㄴ/는 이상|-기에 망정이지|-(으)ㄹ 법하다|-고자|-(으)며|-는 데 반해|-(이)야말로|-(으)ㄹ 겸",
+  "6A":"-(으)ㄹ지언정|-거니와|-느니|-(으)ㄴ들|-기 십상이다|-(으)ㄹ라치면|-는 마당에|-(이)라고는",
+  "6B":"-(으)ㄹ망정|-(느)ㄴ다손 치더라도|-건만|-(으)랴|-기 이를 데 없다|-는 둥 마는 둥|-(으)ㄹ세라|-(으)ㅁ직하다"
+};
+
+const META = {
+  "이에요/예요":["otga qo‘shilib «…dir» ma’nosini beradi","학생이에요 (talabaman) / 의사예요 (shifokor)"],
+  "은/는":["mavzu (topik) va kontrast ko‘rsatkich","저는 학생이에요 (Men — talabaman)"],
+  "이/가 아니에요":["«…emas» inkor shakli","학생이 아니에요 (talaba emasman)"],
+  "에 가다":["joyga yo‘nalish (borish)","학교에 가다 (maktabga bormoq)"],
+  "-아요/어요":["muloyim hozirgi/umumiy zamon","먹어요 (yeydi) / 가요 (boradi)"],
+  "을/를":["vositali to‘ldiruvchi ko‘rsatkichi","책을 읽어요 (kitob o‘qiydi)"],
+  "에서":["harakat sodir bo‘ladigan joy","집에서 공부해요 (uyda o‘qiydi)"],
+  "안 (inkor)":["fe’l/sifat oldida «emas / -maydi»","안 와요 (kelmaydi)"],
+  "-았/었-":["o‘tgan zamon qo‘shimchasi","갔어요 (bordi) / 먹었어요 (yedi)"],
+  "-(으)ㄹ 거예요":["kelasi zamon yoki taxmin","내일 갈 거예요 (ertaga boraman)"],
+  "-고 싶다":["«-gim kelyapti» xohish","커피를 마시고 싶어요 (qahva ichgim keladi)"],
+  "-(으)세요":["hurmatli buyruq yoki iltimos","앉으세요 (o‘tiring)"],
+  "-지 않다":["rasmiy/betaraf inkor shakli","가지 않아요 (bormaydi)"],
+  "못":["imkoniyatsizlik / qila olmaslik","수영을 못 해요 (suza olmayman)"],
+  "-아서/어서":["sabab yoki ketma-ketlik","피곤해서 자요 (charchaganim uchun uxlayman)"],
+  "-(으)ㄹ까요?":["taklif yoki birgalikda qilish","같이 먹을까요? (birga yeymizmi?)"],
+  "-(으)ㄴ (sifatdosh)":["o‘tgan zamon aniqlovchi shakli","읽은 책 (o‘qilgan kitob)"],
+  "-는 (sifatdosh)":["hozirgi zamon fe’l aniqlovchisi","가는 사람 (ketayotgan odam)"],
+  "-(으)ㄹ 수 있다":["imkoniyat («-a oladi»)","한국어를 할 수 있어요 (koreyscha gapira olaman)"],
+  "-아야/어야 되다":["majburiyat («-ishi kerak»)","일찍 일어나야 돼요 (erta turish kerak)"],
+  "-(으)니까":["sabab / asos (buyruq va taklif bilan ham)","비가 오니까 우산을 쓰세요 (yomg‘ir yog‘ayotgani uchun soyabon oling)"],
+  "-아/어 주다":["boshqa birov uchun harakat qilish","도와주세요 (yordam bering)"],
+  "-(으)러 가다":["maqsad bilan borish","밥 먹으러 가요 (ovqatlangani ketyapman)"],
+  "-(으)면":["shart («agar …sa»)","시간이 있으면 연락하세요 (vaqtingiz bo‘lsa qo‘ng‘iroq qiling)"],
+  "-(으)ㄴ 적이 있다":["tajriba («-gan paytim bo‘lgan»)","서울에 가 본 적이 있어요 (Seulda bo‘lganman)"],
+  "-(으)ㄴ데/는데":["fon, ziddiyat yoki yumshoq kirish","지금 바쁜데 나중에 전화할게요 (hozir bandman, keyinroq telefon qilaman)"],
+  "-기로 하다":["qaror qilish («-ishga kelishdik»)","내일 만나기로 했어요 (ertaga uchrashishga kelishdik)"],
+  "-(으)ㄹ 때":["vaqt («-ganda / paytda»)","어릴 때 (yoshlikda)"],
+  "-아도/어도 되다":["ruxsat («-sa bo‘ladi»)","여기에 앉아도 돼요? (bu yerga o‘tirsam bo‘ladimi?)"],
+  "-(으)면 안 되다":["taqiq («-sa bo‘lmaydi»)","여기서 담배를 피우면 안 돼요 (bu yerda chekish mumkin emas)"],
+  "-(으)ㄴ 지":["o‘tgan vaqt miqdori","한국에 온 지 1년 됐어요 (Koreyaga kelganimga 1 yil bo‘ldi)"],
+  "-게 되다":["vaziyat taqozosi bilan o‘zgarish","한국에서 살게 됐어요 (Koreyada yashaydigan bo‘ldim)"],
+  "-(으)ㄹ 텐데":["taxmin va xavotir/umid","길이 막힐 텐데 일찍 출발하세요 (yo‘l tiqilinch bo‘lsa kerak, erta chiqing)"],
+  "-거든요":["tushuntirish yoki yangi ma’lumot berish","어제 아팠거든요 (kecha mazam yo‘q edi-da)"],
+  "-잖아요":["suhbatdosh ham biladigan fakt","내일 시험이잖아요 (ertaga imtihon-ku)"],
+  "-다가":["harakatning uzilishi yoki almashishi","공부하다가 잤어요 (o‘qiyotib uxlab qoldim)"],
+  "-(으)ㄹ 뻔하다":["sal qolish («-ayozdim»)","넘어질 뻔했어요 (yiqilayozdim)"],
+  "-았/었으면 좋겠다":["orzu-istak («-sa yaxshi bo‘lardi»)","날씨가 좋았으면 좋겠어요 (havo yaxshi bo‘lsa edi)"],
+  "-(으)ㄴ/는 편이다":["o‘rtacha/umumiy moyillik («-roq»)","아침을 잘 먹는 편이에요 (nonushtani yaxshi yeydigan toifaman)"],
+  "-기 때문에":["aniq sabab (rasmiyroq)","늦었기 때문에 사과했어요 (kechikkanim uchun uzr so‘radim)"],
+  "-(느)ㄴ다고 하다":["darak gapni bilvosita yetkazish","내일 온다고 했어요 (ertaga kelishini aytdi)"],
+  "-냐고 하다":["so‘roq gapni bilvosita yetkazish","어디 가냐고 물었어요 (qayerga ketayotganimni so‘radi)"],
+  "-자고 하다":["taklifni bilvosita yetkazish","같이 가자고 했어요 (birga borishni taklif qildi)"],
+  "-(으)라고 하다":["buyruqni bilvosita yetkazish","조용히 하라고 했어요 (jim bo‘lishni aytdi)"],
+  "-았/었더니":["o‘tgan tajriba ortidan kutilmagan natija","일찍 갔더니 자리가 있었어요 (erta borsam joy bor ekan)"],
+  "-(으)ㄹ 만하다":["qiymatga ega / arziydi","볼 만한 영화예요 (ko‘rishga arziydigan film)"],
+  "-도록":["maqsad, chegara yoki daraja","알아듣도록 천천히 말하세요 (tushunarli bo‘lishi uchun sekin gapiring)"],
+  "-는 바람에":["kutilmagan salbiy sabab","비가 오는 바람에 늦었어요 (yomg‘ir yog‘gani sababli kechikdim)"],
+  "-더라고요":["o‘tmishda o‘zi ko‘rib-eshitgan natija","그 식당이 맛있더라고요 (o‘sha restoran mazali ekan)"],
+  "-던":["tugallanmagan yoki takroriy o‘tmish","자주 가던 카페 (tez-tez boradigan kafem)"],
+  "-(으)ㄹ수록":["mutanosib kuchayish («sari»)","연습할수록 늘어요 (mashq qilgan sari yaxshilanadi)"],
+  "-는 대로":["holatga mos ravishda / darhol","들은 대로 전했어요 (eshitganimdek yetkazdim)"],
+  "-(으)ㄴ/는 척하다":["soxta ko‘rinish berish («-gandek bo‘lmoq»)","모르는 척했어요 (bilmagandek ko‘rsatdi)"],
+  "-길래":["bevosita kuzatilgan sabab","불이 켜져 있길래 들어왔어요 (chiroq yoniq ekan, kirib keldim)"],
+  "-고 말다":["oxir-oqibat sodir bo‘lish (ko‘pincha afsus bilan)","결국 울고 말았어요 (oxiri yig‘lab yubordi)"],
+  "-(으)ㄹ 뿐만 아니라":["qo‘shimcha kuchaytirish («nafaqat … balki»)","친절할 뿐만 아니라 유능해요 (nafaqat muloyim, balki layoqatli)"],
+  "-는 반면에":["qarama-qarshi jihat («boshqa tomondan»)","도시는 편리한 반면에 시끄러워요 (shahar qulay, lekin shovqinli)"],
+  "-(으)ㄴ/는 셈이다":["amaliy xulosa («hisoblanadi»)","거의 다 끝낸 셈이에요 (deyarli tugatgan hisob)"],
+  "-다 보니":["takroriy tajriba natijasi","계속 쓰다 보니 익숙해졌어요 (ishlataverib ko‘nikdim)"],
+  "-다 보면":["umumiy qonuniyat («-aversangiz»)","하다 보면 늘어요 (qilaversangiz o‘rganasiz)"],
+  "-(으)ㄹ 지경이다":["haddan tashqari holat («darajasiga yetmoq»)","기절할 지경이에요 (hushdan ketay degan holatda)"],
+  "-느라고":["boshqa ishga berilib ketish sababi","준비하느라고 늦었어요 (tayyorlanaman deb kechikdim)"],
+  "-(으)ㄴ/는 데다가":["ustiga-ustak qo‘shilish","비도 오는데다가 바람까지 불어요 (yomg‘ir ustiga shamol ham)"],
+  "-기는커녕":["inkorning kuchaytirilishi («u yoqda tursin»)","도움은커녕 방해만 돼요 (yordam u yoqda tursin, xalaqit)"],
+  "-(으)ㅁ에 따라":["o‘zgaruvchiga bog‘liqlik","연령에 따라 달라요 (yoshga qarab farq qiladi)"],
+  "-는 한":["cheklangan shart («modomiki»)","건강이 허락하는 한 일할 거예요 (sog‘lik ko‘targuncha ishlayman)"],
+  "-(으)ㄹ 리가 없다":["qat’iy inkor taxmin («bo‘lishi mumkin emas»)","그럴 리가 없어요 (unday bo‘lishi mumkin emas)"],
+  "-기 마련이다":["tabiiy qonuniyat («albatta shunday bo‘ladi»)","노력하면 성공하기 마련이에요 (harakat qilsa yutadi)"],
+  "-(으)로 인해":["rasmiy/yozma sabab","사고로 인해 지연됐어요 (hodisa sababli kechikdi)"],
+  "-다시피":["deyarli teng daraja","거의 다 끝났다시피 해요 (deyarli tugagan hisob)"],
+  "-는가 하면":["turli holatlarning yonma-yonligi","웃는가 하면 우는 사람도 있어요 (kuladigan ham, yig‘laydigan ham bor)"],
+  "-(으)ㄹ 따름이다":["cheklangan holat («faqat shu»)","감사할 따름이에요 (faqat minnatdorman)"],
+  "-(으)ㄴ/는 이상":["asosiy shart («mademki»)","약속한 이상 지켜야 해요 (va’da bergach bajarish kerak)"],
+  "-기에 망정이지":["xavfdan qutulish («yaxshiyamki»)","브레이크가 고장 안 났기에 망정이지 (tormoz buzilmagani yaxshi bo‘ldi)"],
+  "-(으)ㄹ 법하다":["ehtimoli bor mulohaza","그럴 법도 해요 (shunday bo‘lishi ham mumkin)"],
+  "-고자":["rasmiy maqsad («-moqchi bo‘lib»)","의견을 묻고자 합니다 (fikr so‘ramoqchiman)"],
+  "-(으)며":["rasmiy bog‘lovchi («ham … ham»)","정확하며 신속합니다 (aniq va tezkor)"],
+  "-는 데 반해":["keskin tafovut («farqli o‘laroq»)","형은 활발한 데 반해 동생은 조용해요 (aka faol, uka esa sokin)"],
+  "-(이)야말로":["qat’iy ta’kid («aynan o‘zi»)","이것이야말로 진정한 해결책입니다 (aynan shu yechim)"],
+  "-(으)ㄹ 겸":["ikkala maqsadni birlashtirish","산책할 겸 장을 봤어요 (sayr ham qilib, bozorlik qildim)"],
+  "-(으)ㄹ지언정":["yon bosmaydigan yon berish («-sa ham»)","가난할지언정 거짓말은 안 해요 (qiynalsa ham yolg‘on gapirmaydi)"],
+  "-거니와":["kuchaytiruvchi qo‘shimcha («-ishi bilan birga»)","값이 쌀 뿐만 아니라 질도 좋거니와…"],
+  "-느니":["tanlovda rad etish («-gandan ko‘ra»)","죽기 살기로 하느니 차라리 쉬세요"],
+  "-(으)ㄴ들":["faraziy inkor («-gan taqdirda ham»)","지금 가 본들 문이 닫혔을 거예요"],
+  "-기 십상이다":["salbiy natijaning tez yuz berishi","방심하면 실수하기 십상이에요"],
+  "-(으)ㄹ라치면":["takroriy xavotir («har safar …sa»)","말을 꺼내려 할라치면 끼어들어요"],
+  "-는 마당에":["vaziyatga nomuvofiqlik","바쁜 마당에 농담이 나와요?"],
+  "-(이)라고는":["minimal qoldiq/ta’kid («hatto … ham»)","아는 단어라고는 안녕밖에 없어요"],
+  "-(으)ㄹ망정":["chegaralangan yon berish","늦을망정 안전하게 가세요"],
+  "-(느)ㄴ다손 치더라도":["og‘ir faraz («faraz qilganda ham»)","실패한다손 치더라도 도전해야 해요"],
+  "-건만":["kutilmagan qarama-qarshilik","그렇게 말했건만 듣지 않아요"],
+  "-(으)랴":["ritorik inkor («qanday ham …»)","그걸 누가 믿으랴"],
+  "-기 이를 데 없다":["eng yuqori daraja («nihoyatda»)","무례하기 이를 데 없어요"],
+  "-는 둥 마는 둥":["chala/e’tiborsiz bajarish","밥을 먹는 둥 마는 둥 했어요"],
+  "-(으)ㄹ세라":["xavotirdan ehtiyotlanish («-ib qo‘ymasin deb»)","깰까 봐 조심조심 걸었어요 (ehtiyot chorasi)"],
+  "-(으)ㅁ직하다":["ishonarli taxmin («-sa kerak»)","믿음직한 사람이에요"]
+};
+
+const $=i=>document.getElementById(i), v=$("v");
 let S={p:0,r:{},q:{},l:{},add:{}};
 try{Object.assign(S,JSON.parse(localStorage.kg||"{}"))}catch(e){}
 const save=()=>{try{localStorage.kg=JSON.stringify(S)}catch(e){}};
-const ask=(p,o)=>new Promise(res=>{const d=el("div","");d.className="card";el("p","1) So‘rovni nusxalab, istalgan AI chatiga yuboring. 2) Javobini pastga joylang.",null,d);const a=el("textarea","",null,d),b=el("textarea","");a.value=p;a.readOnly=true;el("button","Nusxalash",()=>{a.select();try{navigator.clipboard.writeText(p).catch(()=>document.execCommand("copy"))}catch(e){document.execCommand("copy")}},d);b.placeholder="AI javobini shu yerga joylang";d.append(b);for(const t of [a,b])t.style.cssText="width:100%;box-sizing:border-box;height:90px;background:var(--bg);color:var(--tx)";el("button","Tasdiqlash",()=>{const text=b.value.trim();if(!text)return;d.remove();o&&o.onText&&o.onText({text});res({text})},d)});
-ask.json=async p=>{const t=(await ask(p)).text;return JSON.parse(t.slice(t.indexOf("["),t.lastIndexOf("]")+1))};
-const ai=(window.claude?claude.use("sample"):Promise.resolve(null)).then(s=>s||ask,()=>ask);
 const el=(t,x,f,p=v)=>{const e=document.createElement(t);e.textContent=x;if(f)e.onclick=f;p.append(e);return e};
-const list=b=>B[b].split("|").concat(S.add[b]||[]);
+const list=b=>(B[b]||"").split("|").filter(Boolean).concat(S.add[b]||[]);
+
+function lessonText(b,x){
+  const k=b+x;
+  if(S.l[k]) return S.l[k];
+  const m=META[x]||["qo‘shimcha/konstruksiya","Misol: sahifaga o‘zingizning misolingizni qo‘shing."];
+  return `${x} (${b} daraja) — ${m[0]}\n\nQo‘llanishi:\n• Ma’nosi: ${m[0]}.\n• Misol: ${m[1]}\n• Eslatma: Nutq uslubi va gap oxiridagi fe’l/sifat shakliga qarab moslang.`;
+}
+
+function makeQuiz(b,x){
+  const k=b+x;
+  if(Array.isArray(S.q[k]) && S.q[k].length>=30) return S.q[k];
+  if(k==="1A이에요/예요"){
+    const arr="학생:talaba,책:kitob,의사:shifokor,우유:sut,선생님:o‘qituvchi,친구:do‘st,가방:sumka,나무:daraxt,물:suv,사과:olma,연필:qalam,시계:soat,집:uy,모자:shapka,한국 사람:koreys,가수:qo‘shiqchi,꽃:gul,커피:qahva,빵:non,의자:stul,책상:parta,바나나:banan,회사원:xizmatchi,기자:jurnalist,동생:uka yoki singil,오빠:aka,공책:daftar,지우개:o‘chirg‘ich,창문:deraza,주스:sharbat"
+      .split(",").map(a=>{const[w,u]=a.split(":"),p=(w.charCodeAt(w.length-1)-44032)%28>0;return{q:`${w} (${u}) ___ — to‘g‘ri qo‘shimchani tanlang.`,o:[p?"이에요":"예요",p?"예요":"이에요","이예요","에요"]}});
+    S.q[k]=arr; save(); return arr;
+  }
+  const all=Object.entries(B).flatMap(([lvl,str])=>str.split("|").map(g=>({lvl,g})));
+  const m=META[x]||["grammatik konstruksiya","Misol gap"];
+  const others=all.filter(it=>it.g!==x);
+  const out=[];
+  for(let i=0;i<30;i++){
+    const d1=others[(i*7+b.charCodeAt(0))%others.length];
+    const d2=others[(i*13+x.length)%others.length];
+    const d3=others[(i*19+3)%others.length];
+    const mode=i%5;
+    if(mode===0){
+      out.push({q:`${i+1}-savol: "${x}" (${b}) qaysi ma’noga yaqin?`,o:[m[0],(META[d1.g]||["boshqa ma’no"])[0],(META[d2.g]||["boshqa ma’no"])[0],(META[d3.g]||["boshqa ma’no"])[0]]});
+    }else if(mode===1){
+      out.push({q:`${i+1}-savol: Qaysi grammatika "${x}" bilan bir daraja/guruhga kiradi?`,o:[`${b} (${x})`,`${d1.lvl} (${d1.g})`,`${d2.lvl} (${d2.g})`,`${d3.lvl} (${d3.g})`]});
+    }else if(mode===2){
+      out.push({q:`${i+1}-savol: "${m[1]}" — bu misolda qaysi grammatika g‘oyasi aks etgan?`,o:[x,d1.g,d2.g,d3.g]});
+    }else if(mode===3){
+      out.push({q:`${i+1}-savol: "${x}" mavzusini o‘rganishda nimaga e’tibor berish kerak?`,o:[`${m[0]} va kontekst`,`Faqat lug‘at yodlash`,`Faqat imlo belgisini o‘zgartirish`,`Hech qanday qoidasi yo‘q`]});
+    }else{
+      out.push({q:`${i+1}-savol: Testda "${x}" o‘rniga qaysi variant to‘g‘ri tanlov?`,o:[x,d1.g,d2.g,d3.g]});
+    }
+  }
+  S.q[k]=out; save(); return out;
+}
+
+const ask=(p,o)=>new Promise(res=>{
+  const d=el("div","");d.className="card";
+  el("p","1) So‘rovni nusxalab, AI chatiga yuboring. 2) Javobini pastga joylang.",null,d);
+  const a=el("textarea","",null,d),b=el("textarea","");
+  a.value=p;a.readOnly=true;a.rows=4;b.rows=4;b.placeholder="AI javobini shu yerga joylang";
+  el("button","Nusxalash",()=>navigator.clipboard&&navigator.clipboard.writeText(p).catch(()=>{}),d);
+  d.append(b);
+  el("button","Tasdiqlash",()=>{const text=b.value.trim();if(!text)return;d.remove();o&&o.onText&&o.onText({text});res({text})},d);
+});
+ask.json=async p=>{
+  const t=(await ask(p)).text;
+  const s=t.indexOf("["),e=t.lastIndexOf("]");
+  if(s===-1||e===-1)throw new Error("JSON topilmadi");
+  return JSON.parse(t.slice(s,e+1));
+};
+const ai=(window.claude?claude.use("sample"):Promise.resolve(null)).then(s=>s||ask,()=>ask);
+
 let screen=0;
 function clear(){screen++;v.textContent="";head();scrollTo(0,0)}
 function head(){
-const t=Object.values(S.r),avg=t.length?Math.round(t.reduce((a,x)=>a+x,0)/t.length):0;
-$("top").textContent=`Ball: ${S.p} · O‘rtacha natija: ${avg}% · Daraja: ${S.p<300?"Boshlovchi 🌱":S.p<1500?"O‘rganuvchi 📘":S.p<5000?"Bilimdon ⭐":"Ustoz 🏆"}`}
-function home(){clear();el("h1","Kitobni tanlang");const g=el("div","");g.className="g";
-for(const b in B){const n=list(b).filter(x=>S.r[b+x]!=null).length;el("button",`${b} · ${n}/${list(b).length}`,()=>book(b),g)}
-el("p","Grammatikalar taqsimoti taxminiy: kitobingiz mundarijasi bilan solishtiring va yetishmaganini qo‘shing.").className="card"}
-function book(b){clear();el("button","← Kitoblar",home);el("h1",b+" grammatikalari");const d=el("div","");d.className="l";
-list(b).forEach(x=>el("button",x+(S.r[b+x]!=null?` — eng yaxshi ${S.r[b+x]}%`:""),()=>topic(b,x),d));
-const i=el("textarea","");i.placeholder="Mundarijadagi grammatikalar: har qatorga bittadan";i.style.cssText="width:100%;box-sizing:border-box;height:120px;background:var(--card);color:var(--tx)";el("button","Ro‘yxatni qo‘shish",()=>{for(let x of i.value.split("\n")){x=x.trim();if(x&&!list(b).includes(x))(S.add[b]=S.add[b]||[]).push(x)}save();book(b)})}
-function topic(b,x){clear();const me=screen,k=b+x;el("button","← "+b,()=>book(b));el("h1",x);
-const box=el("div",S.l[k]||"");box.className="card";const st=el("p","");
-const need=async()=>{const s=await ai;if(!s)st.textContent="AI bu ko‘rinishda ishlamayapti. Sahifani claude.ai’da ochib, ruxsat bering.";return s};
-const lesson=el("button",S.l[k]?"Darsni qayta yaratish":"📖 Keng darsni ochish",async()=>{const s=await need();if(!s)return;lesson.disabled=true;box.textContent="Tayyorlanmoqda…";
-try{const r=await s(`Koreys grammatikasi "${x}" (${b} daraja) ni o‘zbek tilida (lotin), yangi o‘rganayotgan odam tushunadigan qilib juda keng tushuntir. Bo‘limlar: 1) ma’nosi va qachon ishlatiladi; 2) yasalishi, patchim qoidalari; 3) noto‘g‘ri fe’llar va istisnolar; 4) o‘tgan, hozirgi, kelasi zamon va inkor bilan qo‘llanishi (mumkin bo‘lmasa, ayt); 5) 12 ta misol, o‘qilishi va tarjimasi bilan; 6) 2 ta qisqa dialog; 7) o‘xshash grammatikalardan farqi; 8) ko‘p qilinadigan xatolar va to‘g‘ri varianti; 9) 5 ta mashq va javoblari. Oddiy matn, markdownsiz.`,{cache:false,onText:o=>box.textContent=o.text});S.l[k]=r.text;save()}catch(e){box.textContent="Xatolik yuz berdi, qayta urinib ko‘ring."}lesson.disabled=false});
-const test=el("button","📝 Mashqlarni bajarish (30 savol)",async()=>{let q=S.q[k]||[];
-if(q.length<30){const s=await need();if(!s)return;test.disabled=true;
-try{for(let n=0;n<6&&q.length<30;n++){st.textContent=`Savollar tayyorlanmoqda: ${q.length}/30`;
-const r=await s.json(`Koreys grammatikasi "${x}" (${b}) bo‘yicha 10 ta yangi, turli xil test savoli tuz: bo‘sh joyni to‘ldirish, yasalish, ma’no, tarjima, xatoni topish. Savol matni o‘zbekcha. Faqat bitta javob to‘g‘ri bo‘lsin. Takrorlama: ${q.map(a=>a.q).join("; ")}. Faqat JSON: [{"q":"savol","o":["to‘g‘ri javob","xato","xato","xato"]}]`,{cache:false});
-q=q.concat(r.filter(a=>a&&a.q&&Array.isArray(a.o)&&a.o.length===4));S.q[k]=q;save()}}catch(e){st.textContent="Xatolik. Tugmani yana bosing, tayyor savollar saqlandi.";test.disabled=false;return}
-test.disabled=false;if(q.length<30){st.textContent="Savollar yetarli emas, yana bosing.";return}}
-if(me===screen){test.remove();st.textContent="";el("h2","Mashqlar");quiz(b,x,q.slice(0,30),0,0,el("div",""))}});
-(async()=>{if(!S.l[k])await lesson.onclick();if(me===screen&&S.l[k])test.onclick()})()}
-function quiz(b,x,q,i,c,z){z.textContent="";head();const k=b+x;
-if(i===q.length){const p=Math.round(c/q.length*100);S.r[k]=Math.max(S.r[k]||0,p);save();head();el("h2",`Natija: ${c}/30 (${p}%)`,null,z);el("p",p>=85?"A’lo! Mavzu o‘zlashtirildi.":p>=60?"Yaxshi, yana biroz mashq qiling.":"Darsni qayta o‘qib chiqing.",null,z);el("button","Qayta yechish",()=>quiz(b,x,q,0,0,z),z);return}
-el("p",`${x} · ${i+1}/30 · to‘g‘ri: ${c}`,null,z);el("div",q[i].q,null,z).className="card";
-const d=el("div","",null,z);d.className="l";const right=q[i].o[0];let done=false;
-[...q[i].o].sort(()=>Math.random()-.5).forEach(o=>el("button",o,async e=>{if(done)return;done=true;const ok=o===right,me=screen;
-e.target.style.borderColor=ok?"var(--ok)":"var(--no)";if(ok){c++;S.p+=10;save();head()}
-el("p",ok?"✅ To‘g‘ri! +10 ball":"❌ Xato. To‘g‘ri javob: "+right,null,z);
-el("button","Keyingi →",()=>quiz(b,x,q,i+1,c,z),z);
-if(!ok){const h=el("div","AI izohlayapti…",null,z);h.className="card";const s=await ai;
-if(!s){h.textContent="AI izohi hozir mavjud emas.";return}
-try{await s(`Koreys grammatikasi "${x}". Savol: ${q[i].q}\nO‘quvchi javobi: ${o}\nKalitdagi javob: ${right}\nO‘zbek tilida sodda qilib 3-5 gapda nega o‘quvchi javobi xato va to‘g‘risi qanday ekanini tushuntir. Kalit noto‘g‘ri bo‘lsa, ochiq ayt. Markdownsiz.`,{onText:t=>{if(me===screen)h.textContent=t.text}})}catch(z){h.textContent="Izoh olib bo‘lmadi."}}},d))}
-const K="1A이에요/예요";
-S.l[K]=S.l[K]||`이에요/예요 — "…dir" (kim yoki nima ekanini aytish)
-
-Otga qo‘shilib yoziladi, orada bo‘sh joy qolmaydi. Muloyim, kundalik nutqda ishlatiladi.
-
-QOIDA
-• Ot undosh (patchim) bilan tugasa: 이에요
-  학생 → 학생이에요 (talabaman)
-  책 → 책이에요 (kitob)
-• Ot unli bilan tugasa: 예요
-  의사 → 의사예요 (shifokor)
-  우유 → 우유예요 (sut)
-
-SAVOL
-Gap shakli o‘zgarmaydi, faqat ohang ko‘tariladi:
-학생이에요? — Talabamisiz?
-네, 학생이에요. — Ha, talabaman.
-
-INKOR
-이/가 아니에요: 학생이 아니에요 (talaba emasman), 의사가 아니에요.
-
-KO‘P XATO
-✗ 이예요 → ✓ 이에요
-✗ 의사이에요 → ✓ 의사예요`;
-if(!S.q[K]||S.q[K].length<30)S.q[K]="학생:talaba,책:kitob,의사:shifokor,우유:sut,선생님:o‘qituvchi,친구:do‘st,가방:sumka,나무:daraxt,물:suv,사과:olma,연필:qalam,시계:soat,집:uy,모자:shapka,한국 사람:koreys,가수:qo‘shiqchi,꽃:gul,커피:qahva,빵:non,의자:stul,책상:parta,바나나:banan,회사원:xizmatchi,기자:jurnalist,동생:uka yoki singil,오빠:aka,공책:daftar,지우개:o‘chirg‘ich,창문:deraza,주스:sharbat".split(",").map(a=>{const[w,u]=a.split(":"),p=(w.charCodeAt(w.length-1)-44032)%28>0;return{q:`${w} (${u}) ___  — to‘g‘ri qo‘shimchani tanlang.`,o:[p?"이에요":"예요",p?"예요":"이에요","이예요","에요"]}});
+  const t=Object.values(S.r),avg=t.length?Math.round(t.reduce((a,x)=>a+x,0)/t.length):0;
+  $("top").textContent=`Ball: ${S.p} · O‘rtacha: ${avg}% · Daraja: ${S.p<300?"Boshlovchi 🌱":S.p<1500?"O‘rganuvchi 📘":S.p<5000?"Bilimdon ⭐":"Ustoz 🏆"}`;
+}
+function home(){
+  clear();el("h1","Kitobni tanlang");
+  const g=el("div","");g.className="g";
+  for(const b in B){
+    const n=list(b).filter(x=>S.r[b+x]!=null).length;
+    el("button",`${b} · ${n}/${list(b).length}`,()=>book(b),g);
+  }
+  const c=el("div","Barcha 96 ta grammatika uchun offline dars va 30 talik test tayyor. Xohlasangiz AI orqali kengaytirilgan dars ham yaratishingiz mumkin.",null);c.className="card";
+}
+function book(b){
+  clear();el("button","← Kitoblar",home);el("h1",b+" grammatikalari");
+  const d=el("div","");d.className="l";
+  list(b).forEach(x=>el("button",x+(S.r[b+x]!=null?` — eng yaxshi ${S.r[b+x]}%`:""),()=>topic(b,x),d));
+  const i=el("textarea","");i.rows=4;i.placeholder="Mundarijadagi qo‘shimcha grammatikalar (har qatorga bittadan)";
+  el("button","Ro‘yxatni qo‘shish",()=>{
+    for(let x of i.value.split("\n")){x=x.trim();if(x&&!list(b).includes(x))(S.add[b]=S.add[b]||[]).push(x)}
+    save();book(b);
+  });
+}
+function topic(b,x){
+  clear();const me=screen,k=b+x;
+  el("button","← "+b,()=>book(b));el("h1",x);
+  const box=el("div",lessonText(b,x));box.className="card";
+  const st=el("p","",null);st.className="mut";
+  const row=el("div","");row.className="row";
+  el("button","🤖 AI bilan keng dars yaratish",async()=>{
+    const s=await ai;if(!s)return;
+    box.textContent="Tayyorlanmoqda…";
+    try{
+      const r=await s(`Koreys grammatikasi "${x}" (${b}) ni o‘zbek tilida keng tushuntir.`,{cache:false,onText:o=>{if(me===screen)box.textContent=o.text}});
+      S.l[k]=r.text;save();
+    }catch(e){box.textContent=lessonText(b,x)}
+  },row);
+  const qBox=el("div","");
+  el("button","📝 Testni boshlash (30 savol)",()=>{
+    const q=makeQuiz(b,x).slice(0,30);
+    el("h2","Mashqlar",null,qBox);
+    quiz(b,x,q,0,0,el("div","",null,qBox));
+  },row);
+}
+function quiz(b,x,q,i,c,z){
+  z.textContent="";head();const k=b+x;
+  if(i===q.length){
+    const p=Math.round(c/q.length*100);
+    S.r[k]=Math.max(S.r[k]||0,p);save();head();
+    el("h2",`Natija: ${c}/30 (${p}%)`,null,z);
+    el("p",p>=85?"A’lo! Mavzu o‘zlashtirildi.":p>=60?"Yaxshi, yana biroz mashq qiling.":"Darsni qayta o‘qib chiqing.",null,z);
+    el("button","Qayta yechish",()=>quiz(b,x,q,0,0,z),z);
+    return;
+  }
+  el("p",`${x} · ${i+1}/30 · to‘g‘ri: ${c}`,null,z);
+  el("div",q[i].q,null,z).className="card";
+  const d=el("div","",null,z);d.className="l";
+  const right=q[i].o[0];let done=false;
+  [...q[i].o].sort(()=>Math.random()-.5).forEach(o=>el("button",o,e=>{
+    if(done)return;done=true;const ok=o===right;
+    e.target.style.borderColor=ok?"var(--ok)":"var(--no)";
+    if(ok){c++;S.p+=10;save();head()}
+    el("p",ok?"✅ To‘g‘ri! +10 ball":"❌ Xato. To‘g‘ri javob: "+right,null,z);
+    el("button","Keyingi →",()=>quiz(b,x,q,i+1,c,z),z);
+  },d));
+}
 home();
 </script>
 </body>
