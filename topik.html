@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPIK | Next Step Korea</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;background:#f3f5f9;color:#17233b;line-height:1.5}
+.wrap{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{display:block;background:#fff;border:1px solid #dbe0ea;border-radius:14px;padding:18px;text-decoration:none;color:inherit}
+a.card:hover,a.card:focus-visible{border-color:#2348b8;outline:2px solid #2348b8}
+.card b{display:block;font-size:1.15rem}
+.card span{color:#5d6880;font-size:.92rem}
+.soon{opacity:.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a id="back" href="index.html">← Bosh sahifa</a>
+  <main id="app"></main>
+</div>
+<script>
+'use strict';
+// Sahifalaringiz nomini shu yerga yozing. Bo'sh qolsa "Tez orada" bo'lib turadi.
+const LEVELS = {
+  '1': { name: 'TOPIK I', info: '1–2-daraja · Tinglash va o‘qish', tests: [
+    ['듣기 · Tinglash', 'TOPIK I tinglash testlari', ''],
+    ['읽기 · O‘qish', 'TOPIK I o‘qish testlari', '']
+  ] },
+  '2': { name: 'TOPIK II', info: '3–6-daraja · Tinglash, yozish va o‘qish', tests: [
+    ['듣기 · Tinglash', 'TOPIK II tinglash testlari', 'listening-test1.html'],
+    ['쓰기 51 · Bo‘sh joyni to‘ldirish', '5 ta savol', 'writing.html#51'],
+    ['쓰기 52 · Gapni tugallash', '5 ta savol', 'writing.html#52'],
+    ['쓰기 53 · Ma’lumotni tasvirlash', '5 ta savol', 'writing.html#53'],
+    ['읽기 · O‘qish', 'TOPIK II o‘qish testlari', '']
+  ] }
+};
+function show() {
+  const level = LEVELS[location.hash.slice(1)];
+  const back = document.getElementById('back');
+  back.href = level ? '#' : 'index.html';
+  back.textContent = level ? '← Daraja tanlash' : '← Bosh sahifa';
+  document.getElementById('app').innerHTML = level
+    ? `<h1>${level.name}</h1><div class="grid">${level.tests.map(([title, info, url]) => url
+        ? `<a class="card" href="${url}"><b>${title}</b><span>${info}</span></a>`
+        : `<div class="card soon"><b>${title}</b><span>Tez orada</span></div>`).join('')}</div>`
+    : `<h1>TOPIK darajasini tanlang</h1><div class="grid">${Object.entries(LEVELS).map(([k, v]) =>
+        `<a class="card" href="#${k}"><b>${v.name}</b><span>${v.info}</span></a>`).join('')}</div>`;
+}
+window.addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>

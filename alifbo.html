@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koreys tili darslari</title>
+<meta name="claude:search" content="Koreys tilini boshlovchilarga o‘rgatadigan o‘zbekcha sahifa. Hangil harflari, kundalik iboralar, sonlar va kichik test bor. Korean language lessons for Uzbek speakers.">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4f1;--card:#fff;--ink:#14332d;--muted:#4f6a64;--jade:#0f7864;--red:#b93a32;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f201d;--card:#19302b;--ink:#e6f2ee;--muted:#a3bdb6;--jade:#5cc7ad;--red:#f08a80;--on:#0f201d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f201d;--card:#19302b;--ink:#e6f2ee;--muted:#a3bdb6;--jade:#5cc7ad;--red:#f08a80;--on:#0f201d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Gowun Dodum','Noto Sans KR',sans-serif}
+main{max-width:46rem;margin:auto;padding:1.5rem 1rem 3rem}
+h1{font-size:2rem;margin:0;color:var(--jade)}
+h2{margin:2.5rem 0 .5rem;border-bottom:3px solid var(--red);padding-bottom:.25rem}
+p{color:var(--muted);margin:.4rem 0 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:.5rem}
+.wide{grid-template-columns:repeat(auto-fill,minmax(13rem,1fr))}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:.6rem;padding:.6rem;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--jade);outline:none}
+button b{display:block;font:700 1.7rem 'Noto Sans KR',sans-serif}
+button small{color:var(--muted)}
+.ok{background:var(--jade);color:var(--on)}.no{background:var(--red);color:var(--on)}
+#q{font:700 2.5rem 'Noto Sans KR',sans-serif;text-align:center;margin:1rem}
+</style>
+</head>
+<body>
+<main>
+<nav style="display:flex;flex-wrap:wrap;gap:1.2rem;margin-bottom:1.5rem">
+<style>nav a{color:var(--jade);font-weight:700}</style>
+<a href="#hangil">Hangil</a><a href="#iboralar">Iboralar</a><a href="#sonlar">Sonlar</a><a href="#test">Test</a><a href="#alifbo">Alifbo testi</a>
+</nav>
+<h1>한국어 · Koreys tili</h1>
+<p>Harf yoki so‘zni bosing va talaffuzini eshiting. Ovoz chiqmasa, qurilmangizda koreyscha ovoz yo‘q bo‘lishi mumkin.</p>
+<h2 id="hangil">Hangil qayerdan paydo bo‘lgan?</h2>
+<figure style="margin:0 auto 1rem;max-width:12rem;text-align:center">
+<svg id="king" viewBox="0 0 200 220" width="100%" role="img" aria-label="Sejong qirolining soddalashtirilgan rasmi"><rect width="200" height="220" rx="16" fill="#e8d9b5"/><path d="M25 220Q35 140 100 135Q165 140 175 220Z" fill="#b3262d"/><path d="M80 138L100 175L120 138" fill="none" stroke="#fff" stroke-width="7"/><circle cx="100" cy="196" r="20" fill="#d9a82e"/><ellipse cx="100" cy="93" rx="38" ry="45" fill="#f1c9a0"/><path d="M60 72Q62 40 78 38Q80 15 100 15Q120 15 122 38Q138 40 140 72Q100 56 60 72Z" fill="#1c1c1c"/><path d="M76 82q9-5 17 0M107 82q9-5 17 0M84 92h3M113 92h3M100 94v14M88 117q12 6 24 0" fill="none" stroke="#3a2a20" stroke-width="3" stroke-linecap="round"/><path d="M85 114q15-10 30 0M88 126q12 40 24 0" fill="none" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/></svg>
+<img src="sejong.jpg" alt="Sejong qiroli" style="display:none;width:100%;border-radius:1rem" onload="this.style.display='block';document.getElementById('king').style.display='none'">
+<figcaption>Buyuk Sejong (1397–1450)</figcaption></figure>
+<p>Qadimda koreyslar xitoy iyerogliflaridan foydalangan. Ular juda ko‘p va qiyin bo‘lgani uchun oddiy xalqning ko‘pi o‘qiy olmagan.</p>
+<p>Joseon sulolasining to‘rtinchi qiroli Sejong 1443-yilda yangi alifbo yaratdi. U 1446-yilda «Hunminjeongeum» («Xalqni o‘rgatuvchi to‘g‘ri tovushlar») nomi bilan e’lon qilindi.</p>
+<p>Asosiy undoshlar shakli nutq a’zolariga (til, lab, tish, tomoq) taqlid qiladi. Unlilar esa osmon (nuqta), yer (ㅡ) va inson (ㅣ) belgilaridan tuzilgan. Koreyada 9-oktabr Hangil kuni sifatida nishonlanadi.</p>
+<h2>Unli harflar</h2><div class="grid" id="v"></div>
+<h2>Undosh harflar</h2><div class="grid" id="c"></div>
+<p>Harflar bo‘g‘in bo‘lib birikadi: ㅎ + ㅏ + ㄴ = 한.</p>
+<h2 id="iboralar">Kundalik iboralar</h2><div class="grid wide" id="p"></div>
+<h2 id="sonlar">Sonlar</h2><div class="grid" id="n"></div>
+<h2 id="test">Bilimingizni sinang</h2>
+<div id="q"></div><div class="grid wide" id="a"></div>
+<p id="s" aria-live="polite"></p>
+<h2 id="alifbo">Alifbo testi</h2>
+<p>Bu harf qanday o‘qiladi?</p>
+<div id="hq" style="font:700 3rem 'Noto Sans KR',sans-serif;text-align:center"></div><div class="grid wide" id="ha"></div>
+<p id="hs" aria-live="polite"></p>
+</main>
+<script>
+const data={
+v:"ㅏ,a,아|ㅑ,ya,야|ㅓ,o (ochiq),어|ㅕ,yo (ochiq),여|ㅗ,o,오|ㅛ,yo,요|ㅜ,u,우|ㅠ,yu,유|ㅡ,i (lab yoyiq),으|ㅣ,i,이|ㅐ,ae,애|ㅒ,yae,얘|ㅔ,e,에|ㅖ,ye,예|ㅘ,va,와|ㅙ,vae,왜|ㅚ,ve,외|ㅝ,vo,워|ㅞ,ve,웨|ㅟ,vi,위|ㅢ,ii,의",
+c:"ㄱ,g / k,가|ㄴ,n,나|ㄷ,d / t,다|ㄹ,r / l,라|ㅁ,m,마|ㅂ,b / p,바|ㅅ,s,사|ㅇ,ng (boshda o‘qilmaydi),아|ㅈ,j,자|ㅊ,ch,차|ㅋ,k (nafasli),카|ㅌ,t (nafasli),타|ㅍ,p (nafasli),파|ㅎ,h,하|ㄲ,kk (qattiq),까|ㄸ,tt (qattiq),따|ㅃ,pp (qattiq),빠|ㅆ,ss (qattiq),싸|ㅉ,jj (qattiq),짜",
+p:"안녕하세요,Assalomu alaykum (annyonghaseyo)|감사합니다,Rahmat (kamsahamnida)|죄송합니다,Kechirasiz (chwesonghamnida)|네,Ha (ne)|아니요,Yo‘q (aniyo)|안녕히 가세요,Xayr (ketayotganga)|안녕히 계세요,Xayr (qolayotganga)|만나서 반갑습니다,Tanishganimdan xursandman",
+n:"일,1 (il)|이,2 (i)|삼,3 (sam)|사,4 (sa)|오,5 (o)|육,6 (yuk)|칠,7 (chil)|팔,8 (phal)|구,9 (ku)|십,10 (ship)"};
+const say=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.8;speechSynthesis.speak(u)};
+const rows={};
+for(const k in data){rows[k]=data[k].split("|").map(r=>r.split(","));
+for(const [ko,uz,sound] of rows[k]){const b=document.createElement("button");b.innerHTML="<b>"+ko+"</b><small>"+uz+"</small>";b.onclick=()=>say(sound||ko);document.getElementById(k).append(b)}}
+const pool=rows.p.concat(rows.n);let right=0,total=0;
+const mix=a=>a.sort(()=>Math.random()-.5);
+function ask(){const t=pool[Math.random()*pool.length|0];q.textContent=t[0];a.innerHTML="";
+for(const o of mix([t,...mix(pool.filter(x=>x!==t)).slice(0,3)])){const b=document.createElement("button");b.textContent=o[1].split(" (")[0];
+if(pool.indexOf(o)>=rows.p.length)b.textContent=o[1].split(" ")[0];
+b.onclick=()=>{total++;if(o===t){right++;b.className="ok"}else b.className="no";
+s.textContent=(o===t?"To‘g‘ri! ":"Noto‘g‘ri. Javob: "+t[1]+". ")+"Natija: "+right+" / "+total;
+[...a.children].forEach(x=>x.disabled=true);say(t[0]);setTimeout(ask,1600)};a.append(b)}}
+ask();
+const letters=rows.v.concat(rows.c);let hr=0,ht=0;
+function askLetter(){const t=letters[Math.random()*letters.length|0];hq.textContent=t[0];ha.innerHTML="";
+const others=mix([...new Set(letters.map(x=>x[1]))].filter(x=>x!==t[1])).slice(0,3);
+for(const o of mix([t[1],...others])){const b=document.createElement("button");b.textContent=o;
+b.onclick=()=>{ht++;if(o===t[1]){hr++;b.className="ok"}else b.className="no";
+hs.textContent=(o===t[1]?"To‘g‘ri! ":"Noto‘g‘ri. Javob: "+t[1]+". ")+"Natija: "+hr+" / "+ht;
+[...ha.children].forEach(x=>x.disabled=true);say(t[2]);setTimeout(askLetter,1600)};ha.append(b)}}
+askLetter();
+</script>
+</body>
+</html>

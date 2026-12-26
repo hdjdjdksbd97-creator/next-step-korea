@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uz">
+    <style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7f6;
+    color: #102b46;
+}
+
+h1 {
+    background: #102b46;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+h2 {
+    color: #102b46;
+    text-align: center;
+    margin-top: 35px;
+}
+
+nav {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+nav a {
+    color: #102b46;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 12px;
+}
+
+nav a:hover {
+    color: #319b80;
+}
+
+p {
+    text-align: center;
+    font-size: 17px;
+    color: #607080;
+    padding: 8px;
+}
+
+body > h2,
+body > p {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#courses {
+    background: #e4f0eb;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+#login {
+    background: #102b46;
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+#login + p {
+    color: white;
+}
+.course-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.course-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #00000012;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px #00000020;
+}
+
+.course-card h3 {
+    color: #102b46;
+}
+
+.course-card p {
+    color: #607080;
+}
+a.course-card {
+    text-decoration: none;
+    display: block;
+}
+
+.course-card strong {
+    color: #319b80;
+}
+</style>
+</head>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Step Korea</title>
+</head>
+<body>
+
+<h1>NEXT STEP KOREA</h1>
+<h2>한국어를 함께 배워요!</h2>
+
+<nav>
+<a href="#home">Home</a> |
+<a href="#courses">Courses</a> |
+<a href="#topik">TOPIK</a> |
+<a href="#login">Login</a>
+</nav>
+
+<h2 id="home">Welcome!</h2>
+<p>Koreys tilini biz bilan o‘rganing.</p>
+
+<h2 id="courses">Our Courses | Kurslarimiz</h2>
+
+<div class="course-container">
+
+    <a href="reading.html" class="course-card">
+    <h3>📖 Reading · 읽기</h3>
+    <p>Koreys tilida matn o‘qish va tushunish.</p>
+    <strong>Boshlash →</strong>
+</a>
+
+   <a href="listening.html" class="course-card">
+    <h3>🎧 Listening · 듣기</h3>
+    <p>Koreys tilini tinglab tushunish.</p>
+    <strong>Boshlash →</strong>
+</a>
+
+    <a href="alifbo.html" class="course-card">
+    <h3> alifbo tarixi va alifbo </h3> 
+    <p>Koreys tili alifbosini o‘rganish.</p>
+    <strong>boshlash →</strong>
+</a>
+
+   <a href="grammar.html" class="course-card">
+    <h3>📝 Grammar · 문법</h3>
+    <p>Koreys tili grammatikasini o‘rganish.</p>
+    <strong>Boshlash →</strong>
+</a>
+
+   <a href="vocabulary.html" class="course-card">
+    <h3>📚 Vocabulary · 어휘</h3>
+    <p>Yangi koreyscha so‘zlarni yodlash.</p>
+    <strong>Boshlash →</strong>
+</a>
+
+    <a href="writing.html" class="course-card">
+        <h3>✍️ Writing · 쓰기</h3>
+        <p>Koreys tilida yozishni mashq qilish.</p>
+        <strong>Boshlash →</strong>
+    </a>
+
+    <a href="topik.html" class="course-card">
+        <h3>🎓 TOPIK</h3>
+        <p>TOPIK I va TOPIK II imtihoniga tayyorgarlik.</p>
+        <strong> Boshlash →</strong>
+    </a> 
+
+</div>
+<h2 id="topik">TOPIK Practice</h2>
+<p>TOPIK I va TOPIK II</p>
+
+<h2 id="login">Login</h2>
+<p>Coming soon!</p>
+
+<p><small>Ishlab chiqaruvchi: Rayxon Turniyozova</small></p>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading - Next Step Korea</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 12px;font-family:system-ui,"Malgun Gothic",sans-serif;background:linear-gradient(160deg,#2b3440,#46536a) fixed;color:#2f333a}
+main{max-width:660px;margin:auto}
+h1,h2{color:#f1ede4;text-align:center;font-weight:600}
+a{color:#dbe4f3}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+article{background:#f5f2eb;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+button,input{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #b8b2a5;background:#fffdf8;color:#2f333a}
+button{cursor:pointer}button:disabled{cursor:default}
+.level{padding:26px 10px;font-size:1.6rem;font-weight:700}
+.level small{display:block;font-size:.85rem;font-weight:400;color:#6b6658}
+button.on{background:#52647f;border-color:#52647f;color:#fff}
+button.good{background:#cde4cb;border-color:#5d8a5a}
+button.bad{background:#efcaca;border-color:#a85c5c}
+.ko{font-size:1.3rem;line-height:2}.uz{color:#6b6658}
+table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #ddd6c6}
+tr.me{font-weight:700;background:#e4e9f2}
+</style>
+</head>
+<body>
+<main>
+<h1>📖 Reading · 읽기</h1>
+<div class="row"><input id="name" placeholder="Ismingiz" maxlength="20"></div>
+<div id="page"></div>
+<p><a href="index.html">← Bosh sahifaga qaytish</a></p>
+</main>
+<script>
+const DATA = {"1A": [{"name": "안녕하세요?", "texts": [["자기소개", "안녕하세요? 저는 마리나예요. 우즈베키스탄 사람이에요. 저는 학생이에요. 만나서 반갑습니다.", "Salom! Men Marinaman. Oʻzbekistonlikman. Men talabaman. Tanishganimdan xursandman.", ["마리나 씨는 어느 나라 사람이에요?", "우즈베키스탄", "한국", "중국"], ["마리나 씨는 학생이에요?", "네, 학생이에요", "아니요, 의사예요", "아니요, 기자예요"]], ["제 친구", "이 사람은 제 친구 민수 씨예요. 민수 씨는 한국 사람이에요. 학생이 아니에요. 회사원이에요.", "Bu mening doʻstim Minsu. Minsu koreys. U talaba emas. U xizmatchi.", ["민수 씨는 누구예요?", "친구", "선생님", "동생"], ["민수 씨 직업은 뭐예요?", "회사원", "학생", "요리사"]]]}, {"name": "이거는 뭐예요?", "texts": [["내 가방", "이거는 제 가방이에요. 가방에 책하고 공책이 있어요. 필통도 있어요. 우산은 없어요.", "Bu mening sumkam. Sumkada kitob va daftar bor. Qalamdon ham bor. Soyabon yoʻq.", ["가방에 뭐가 있어요?", "책", "우산", "시계"], ["가방에 없는 것은 뭐예요?", "우산", "공책", "필통"]], ["내 방", "여기는 제 방이에요. 방에 책상하고 의자가 있어요. 컴퓨터도 있어요. 텔레비전은 없어요.", "Bu mening xonam. Xonada parta va stul bor. Kompyuter ham bor. Televizor yoʻq.", ["방에 뭐가 있어요?", "컴퓨터", "텔레비전", "냉장고"], ["방에 없는 것은 뭐예요?", "텔레비전", "책상", "의자"]]]}, {"name": "한국어를 공부해요", "texts": [["나의 하루", "저는 아침에 빵을 먹어요. 그리고 학교에 가요. 학교에서 한국어를 공부해요. 저녁에는 음악을 들어요.", "Men ertalab non yeyman. Keyin maktabga boraman. Maktabda koreys tilini oʻrganaman. Kechqurun musiqa tinglayman.", ["아침에 뭐 먹어요?", "빵", "밥", "라면"], ["저녁에 뭐 해요?", "음악을 들어요", "운동해요", "일해요"]], ["수진 씨", "수진 씨는 회사원이에요. 회사에서 일해요. 점심에 친구를 만나요. 같이 커피를 마셔요.", "Sujin xizmatchi. U firmada ishlaydi. Tushlik paytida doʻsti bilan uchrashadi. Birga qahva ichishadi.", ["수진 씨는 어디에서 일해요?", "회사", "학교", "병원"], ["친구하고 뭐 해요?", "커피를 마셔요", "영화를 봐요", "책을 읽어요"]]]}, {"name": "어디에 있어요?", "texts": [["우리 학교", "우리 학교에 도서관이 있어요. 도서관은 식당 옆에 있어요. 식당 앞에 은행이 있어요.", "Maktabimizda kutubxona bor. Kutubxona oshxona yonida. Oshxona oldida bank bor.", ["도서관은 어디에 있어요?", "식당 옆", "은행 뒤", "병원 앞"], ["식당 앞에 뭐가 있어요?", "은행", "서점", "약국"]], ["고양이", "우리 집에 고양이가 있어요. 지금 고양이는 침대 위에 없어요. 의자 밑에 있어요.", "Uyimizda mushuk bor. Hozir mushuk karavot ustida emas. U stul tagida.", ["고양이는 지금 어디에 있어요?", "의자 밑", "침대 위", "책상 옆"], ["집에 뭐가 있어요?", "고양이", "개", "새"]]]}, {"name": "주말에 친구를 만났어요", "texts": [["지난 주말", "지난 토요일에 친구를 만났어요. 우리는 영화를 봤어요. 영화가 아주 재미있었어요. 일요일에는 집에서 쉬었어요.", "Oʻtgan shanba doʻstim bilan uchrashdim. Biz kino koʻrdik. Kino juda qiziqarli edi. Yakshanba kuni uyda dam oldim.", ["토요일에 뭐 했어요?", "영화를 봤어요", "청소했어요", "일했어요"], ["일요일에 어디에 있었어요?", "집", "공원", "학교"]], ["생일", "어제는 제 생일이었어요. 친구들이 집에 왔어요. 케이크를 먹었어요. 선물도 받았어요.", "Kecha tugʻilgan kunim edi. Doʻstlarim uyga keldi. Tort yedik. Sovgʻa ham oldim.", ["어제는 무슨 날이었어요?", "생일", "설날", "시험 날"], ["뭐 먹었어요?", "케이크", "피자", "김밥"]]]}, {"name": "얼마예요?", "texts": [["가게에서", "저는 가게에 갔어요. 사과 세 개하고 우유 한 병을 샀어요. 모두 오천 원이었어요.", "Men doʻkonga bordim. Uchta olma va bir shisha sut sotib oldim. Hammasi 5000 von boʻldi.", ["사과를 몇 개 샀어요?", "세 개", "한 개", "다섯 개"], ["모두 얼마였어요?", "오천 원", "삼천 원", "만 원"]], ["식당에서", "이 식당은 김밥이 맛있어요. 김밥은 삼천 원이에요. 라면은 사천 원이에요. 값이 싸요.", "Bu oshxonada kimbap mazali. Kimbap 3000 von. Ramyon 4000 von. Narxi arzon.", ["김밥은 얼마예요?", "삼천 원", "사천 원", "오천 원"], ["이 식당은 어때요?", "싸요", "비싸요", "멀어요"]]]}, {"name": "날씨가 어떻습니까?", "texts": [["한국의 계절", "한국에는 봄, 여름, 가을, 겨울이 있습니다. 봄은 따뜻합니다. 여름은 덥고 비가 많이 옵니다. 겨울은 춥습니다.", "Koreyada bahor, yoz, kuz va qish bor. Bahor iliq. Yoz issiq va koʻp yomgʻir yogʻadi. Qish sovuq.", ["여름 날씨는 어떻습니까?", "덥습니다", "춥습니다", "시원합니다"], ["비가 많이 오는 계절은 언제입니까?", "여름", "겨울", "봄"]], ["오늘 날씨", "오늘은 날씨가 맑습니다. 바람이 시원합니다. 그래서 저는 공원에서 산책합니다.", "Bugun havo ochiq. Shamol salqin. Shuning uchun men bogʻda sayr qilaman.", ["오늘 날씨는 어떻습니까?", "맑습니다", "흐립니다", "눈이 옵니다"], ["어디에서 산책합니까?", "공원", "학교", "시장"]]]}, {"name": "영화 볼까요?", "texts": [["약속", "지연 씨, 토요일에 시간이 있어요? 같이 영화를 볼까요? 두 시에 극장 앞에서 만나요.", "Jiyon, shanba kuni vaqtingiz bormi? Birga kino koʻramizmi? Soat ikkida kinoteatr oldida uchrashaylik.", ["언제 만나요?", "토요일 두 시", "일요일 두 시", "금요일 세 시"], ["어디에서 만나요?", "극장 앞", "식당 안", "공원 옆"]], ["등산", "저는 등산을 좋아해요. 이번 주말에 친구하고 산에 갈 거예요. 김밥을 만들 거예요. 날씨가 좋으면 좋겠어요.", "Men togʻga chiqishni yaxshi koʻraman. Shu dam olish kuni doʻstim bilan togʻga boraman. Kimbap tayyorlayman. Havo yaxshi boʻlsa edi.", ["이번 주말에 어디에 갈 거예요?", "산", "바다", "시장"], ["뭘 만들 거예요?", "김밥", "빵", "케이크"]]]}], "1B": [{"name": "가족 소개", "texts": [["가족 소개", "우리 가족은 네 명이에요. 아버지는 회사원이시고 어머니는 선생님이세요.", "Oilamiz toʻrt kishi. Otam xizmatchi, onam oʻqituvchi.", ["어머니 직업은 뭐예요?", "선생님", "회사원", "의사"]]]}, {"name": "주말 계획", "texts": [["주말 계획", "이번 주말에는 친구하고 등산을 갈 거예요. 김밥도 가져갈 거예요.", "Shu dam olish kuni doʻstim bilan togʻga boraman. Kimbap ham olaman.", ["뭐 할 거예요?", "등산", "수영", "쇼핑"]]]}, {"name": "전화", "texts": [["전화", "민호 씨에게 전화했어요. 그런데 민호 씨가 자고 있어서 나중에 다시 걸 거예요.", "Minhoga qoʻngʻiroq qildim. U uxlayotgani uchun keyinroq yana qilaman.", ["민호 씨는 뭐 하고 있었어요?", "자고 있었어요", "공부하고 있었어요", "먹고 있었어요"]]]}, {"name": "길 찾기", "texts": [["길 찾기", "은행에 가려면 이 길로 곧장 가세요. 그리고 사거리에서 왼쪽으로 가세요.", "Bankka borish uchun shu yoʻldan toʻgʻri yuring. Keyin chorrahada chapga buriling.", ["사거리에서 어느 쪽으로 가요?", "왼쪽", "오른쪽", "뒤쪽"]]]}, {"name": "옷 가게", "texts": [["옷 가게", "파란색 바지를 입어 봤어요. 조금 커서 작은 것으로 바꿨어요.", "Koʻk shimni kiyib koʻrdim. Biroz katta boʻlgani uchun kichigiga almashtirdim.", ["왜 바꿨어요?", "커서", "작아서", "비싸서"]]]}, {"name": "병원", "texts": [["병원", "머리가 아파서 병원에 갔어요. 의사 선생님이 쉬어야 한다고 했어요.", "Boshim ogʻrigani uchun kasalxonaga bordim. Shifokor dam olishim kerakligini aytdi.", ["어디가 아파요?", "머리", "배", "다리"]]]}, {"name": "생일 선물", "texts": [["생일 선물", "친구 생일에 책을 선물했어요. 친구가 책 읽기를 좋아하거든요.", "Doʻstimning tugʻilgan kuniga kitob sovgʻa qildim. Chunki u kitob oʻqishni yaxshi koʻradi.", ["선물은 뭐예요?", "책", "옷", "꽃"]]]}, {"name": "방학", "texts": [["방학", "방학에 제주도에 가고 싶어요. 바다에서 수영하고 맛있는 음식도 먹고 싶어요.", "Taʼtilda Jejuga borishni xohlayman. Dengizda suzib, mazali taom yeyishni istayman.", ["어디에 가고 싶어요?", "제주도", "부산", "서울"]]]}], "2A": [{"name": "새 친구", "texts": [["새 친구", "처음 뵙겠습니다. 저는 타슈켄트에서 온 아지즈입니다. 한국 문화에 관심이 많습니다.", "Tanishganimdan xursandman. Men Toshkentdan kelgan Azizman. Koreys madaniyatiga qiziqaman.", ["아지즈 씨는 무엇에 관심이 있어요?", "한국 문화", "일본 음식", "중국 역사"]]]}, {"name": "약속 변경", "texts": [["약속 변경", "오늘 갑자기 일이 생겨서 만날 수 없어요. 내일 저녁은 어때요?", "Bugun toʻsatdan ish chiqib qoldi, uchrasha olmayman. Ertaga kechqurun-chi?", ["왜 못 만나요?", "일이 생겨서", "아파서", "비가 와서"]]]}, {"name": "운동", "texts": [["운동", "저는 일주일에 세 번 수영을 해요. 수영을 시작한 후에 건강해졌어요.", "Haftada uch marta suzaman. Suzishni boshlaganimdan keyin sogʻligʻim yaxshilandi.", ["얼마나 자주 해요?", "일주일에 세 번", "매일", "한 달에 한 번"]]]}, {"name": "하숙집", "texts": [["하숙집", "우리 하숙집은 학교에서 가까워요. 아주머니가 친절하시고 음식도 맛있어요.", "Ijara uyimiz maktabga yaqin. Uy bekasi mehribon, ovqati ham mazali.", ["하숙집은 어디에 있어요?", "학교 근처", "바다 근처", "공항 근처"]]]}, {"name": "교환", "texts": [["교환", "어제 산 신발이 작아요. 영수증을 가지고 가면 바꿀 수 있어요.", "Kecha olgan oyoq kiyimim kichik. Chek bilan borsam, almashtirsa boʻladi.", ["무엇이 필요해요?", "영수증", "여권", "학생증"]]]}, {"name": "우체국", "texts": [["우체국", "고향에 소포를 보내려고 우체국에 갔어요. 비행기로 보내면 일주일 걸려요.", "Ona yurtimga posilka joʻnatish uchun pochtaga bordim. Samolyotda bir hafta ketadi.", ["왜 우체국에 갔어요?", "소포를 보내려고", "돈을 찾으려고", "약을 사려고"]]]}, {"name": "초대", "texts": [["초대", "토요일에 우리 집에서 저녁을 먹어요. 시간이 있으면 꼭 오세요.", "Shanba kuni uyimizda kechki ovqat boʻladi. Vaqtingiz boʻlsa, albatta keling.", ["언제 초대했어요?", "토요일", "일요일", "금요일"]]]}, {"name": "감기 조심", "texts": [["감기 조심", "요즘 날씨가 추워서 감기에 걸린 사람이 많아요. 손을 자주 씻으세요.", "Hozir havo sovuq, shamollaganlar koʻp. Qoʻlingizni tez-tez yuving.", ["무엇을 자주 해야 해요?", "손 씻기", "창문 닫기", "커피 마시기"]]]}], "2B": [{"name": "여행 경험", "texts": [["여행 경험", "저는 부산에 가 본 적이 있어요. 해운대의 야경이 정말 아름다웠어요.", "Men Pusanda boʻlganman. Heunde tungi manzarasi juda chiroyli edi.", ["무엇이 아름다웠어요?", "야경", "산", "시장"]]]}, {"name": "발표 준비", "texts": [["발표 준비", "다음 주에 발표가 있어서 자료를 찾고 있어요. 긴장되지만 열심히 준비할 거예요.", "Keyingi hafta taqdimotim bor, maʼlumot qidiryapman. Hayajonlanyapman, lekin yaxshi tayyorlanaman.", ["지금 뭐 하고 있어요?", "자료를 찾아요", "발표해요", "쉬어요"]]]}, {"name": "부탁", "texts": [["부탁", "이사하는 날 좀 도와줄 수 있어요? 대신 제가 점심을 살게요.", "Koʻchadigan kunim yordamlasha olasizmi? Evaziga tushlik olib beraman.", ["무엇을 부탁했어요?", "이사 돕기", "숙제하기", "돈 빌리기"]]]}, {"name": "분실물", "texts": [["분실물", "지하철에 우산을 두고 내렸어요. 분실물 센터에 전화해 봐야겠어요.", "Soyabonimni metroda qoldirib tushibman. Yoʻqolgan buyumlar markaziga qoʻngʻiroq qilishim kerak.", ["무엇을 잃어버렸어요?", "우산", "지갑", "가방"]]]}, {"name": "집안일", "texts": [["집안일", "우리 집에서는 제가 청소를 하고 동생이 설거지를 해요.", "Uyimizda men tozalayman, ukam idish yuvadi.", ["동생은 뭐 해요?", "설거지", "청소", "빨래"]]]}, {"name": "금연", "texts": [["금연", "이 건물에서는 담배를 피우면 안 됩니다. 밖에 있는 흡연실을 이용하세요.", "Bu binoda chekish mumkin emas. Tashqaridagi chekish xonasidan foydalaning.", ["건물 안에서 안 되는 것은?", "담배 피우기", "전화하기", "앉기"]]]}, {"name": "명절", "texts": [["명절", "추석에는 가족이 모여 송편을 만들어요. 그리고 밤에 달을 봐요.", "Chusokda oila yigʻilib songpyon tayyorlaydi. Kechasi oyni tomosha qiladi.", ["추석 음식은 뭐예요?", "송편", "떡국", "김밥"]]]}, {"name": "성격", "texts": [["성격", "제 친구는 조용하지만 마음이 따뜻해요. 힘들 때 제 이야기를 잘 들어 줘요.", "Doʻstim kamgap, lekin mehribon. Qiynalganimda meni yaxshi tinglaydi.", ["친구의 좋은 점은?", "잘 들어 줘요", "말이 많아요", "돈이 많아요"]]]}], "3A": [{"name": "대학 생활", "texts": [["대학 생활", "대학에 입학한 지 벌써 한 학기가 지났다. 동아리 활동 덕분에 친구를 많이 사귀었다.", "Universitetga kirganimga bir semestr boʻldi. Toʻgarak tufayli koʻp doʻst orttirdim.", ["어떻게 친구를 사귀었어요?", "동아리 활동", "아르바이트", "여행"]]]}, {"name": "스트레스", "texts": [["스트레스", "나는 스트레스를 받으면 음악을 들으면서 걷는다. 그러면 기분이 훨씬 나아진다.", "Asabiylashsam, musiqa tinglab yuraman. Shunda kayfiyatim ancha yaxshilanadi.", ["스트레스를 어떻게 풀어요?", "음악 들으며 걷기", "잠자기", "게임하기"]]]}, {"name": "아르바이트", "texts": [["아르바이트", "편의점에서 아르바이트를 시작했다. 일은 힘들지만 돈의 소중함을 알게 되었다.", "Kichik doʻkonda qoʻshimcha ish boshladim. Ish ogʻir, lekin pulning qadrini bildim.", ["무엇을 알게 되었어요?", "돈의 소중함", "요리 방법", "운전 방법"]]]}, {"name": "예절", "texts": [["예절", "한국에서는 어른에게 물건을 드릴 때 두 손을 사용하는 것이 예의이다.", "Koreyada kattalarga narsa uzatganda ikki qoʻllab berish odobdan.", ["예의 바른 행동은?", "두 손으로 드리기", "한 손으로 던지기", "뒤에서 주기"]]]}, {"name": "인터넷 쇼핑", "texts": [["인터넷 쇼핑", "인터넷 쇼핑은 편리하지만 직접 볼 수 없어서 실패할 때도 있다.", "Internet savdosi qulay, lekin koʻrib boʻlmagani uchun adashadigan paytlar ham bor.", ["단점은?", "직접 볼 수 없다", "시간이 많이 든다", "항상 비싸다"]]]}, {"name": "목표", "texts": [["목표", "올해 목표는 한국어 능력 시험 4급에 합격하는 것이다. 그래서 매일 두 시간씩 공부한다.", "Bu yilgi maqsadim TOPIK 4-darajasini olish. Shuning uchun har kuni ikki soat oʻqiyman.", ["하루에 얼마나 공부해요?", "두 시간", "한 시간", "네 시간"]]]}, {"name": "날씨와 기분", "texts": [["날씨와 기분", "비가 오는 날이면 왠지 마음이 차분해진다. 그래서 나는 비 오는 날을 좋아한다.", "Yomgʻirli kunlari negadir koʻnglim tinchlanadi. Shu sabab yomgʻirli kunni yaxshi koʻraman.", ["비 오는 날 기분은?", "차분하다", "화가 난다", "바쁘다"]]]}, {"name": "봉사 활동", "texts": [["봉사 활동", "주말마다 동물 보호소에서 봉사한다. 작은 도움이지만 보람을 느낀다.", "Har dam olish kuni hayvonlar boshpanasida koʻngillilik qilaman. Yordamim kichik, lekin foydali ekanini his qilaman.", ["어디에서 봉사해요?", "동물 보호소", "병원", "도서관"]]]}], "3B": [{"name": "유행", "texts": [["유행", "유행을 무조건 따라 하기보다는 자기에게 어울리는 옷을 고르는 것이 중요하다.", "Modaga koʻr-koʻrona ergashgandan koʻra, oʻziga yarashadigan kiyim tanlash muhim.", ["중요한 것은?", "어울리는 옷 고르기", "비싼 옷 사기", "유행 따라 하기"]]]}, {"name": "상담", "texts": [["상담", "진로 때문에 고민하다가 선배에게 상담을 했다. 이야기를 나누니 마음이 가벼워졌다.", "Kelajak yoʻlim haqida oʻylanib, yuqori kurs talabasidan maslahat oldim. Suhbatdan keyin yengil tortdim.", ["누구와 상담했어요?", "선배", "부모님", "동생"]]]}, {"name": "저축", "texts": [["저축", "월급을 받으면 먼저 일부를 저축하고 남은 돈으로 생활한다.", "Maosh olsam, avval bir qismini jamgʻaraman, qolganiga yashayman.", ["먼저 하는 것은?", "저축", "쇼핑", "외식"]]]}, {"name": "건강한 식사", "texts": [["건강한 식사", "바쁘다고 아침을 거르면 오전에 집중하기 어렵다. 간단하게라도 먹는 것이 좋다.", "Band boʻlib nonushtani tashlab ketsak, tushgacha diqqatni jamlash qiyin. Ozgina boʻlsa ham yegan maʼqul.", ["아침을 안 먹으면?", "집중하기 어렵다", "잠이 온다", "키가 큰다"]]]}, {"name": "기회", "texts": [["기회", "처음에는 자신이 없었지만 도전해 보니 생각보다 잘할 수 있었다.", "Avvaliga oʻzimga ishonmagandim, lekin urinib koʻrsam, oʻylaganimdan yaxshi uddaladim.", ["도전한 결과는?", "생각보다 잘했다", "포기했다", "실패했다"]]]}, {"name": "층간 소음", "texts": [["층간 소음", "아파트에서는 밤늦게 뛰거나 세탁기를 돌리면 이웃에게 피해를 줄 수 있다.", "Koʻp qavatli uyda tunda yugurish yoki kir yuvish mashinasini yoqish qoʻshnilarga xalaqit berishi mumkin.", ["누구에게 피해를 줘요?", "이웃", "가족", "친구"]]]}, {"name": "독서", "texts": [["독서", "전자책은 가지고 다니기 편하지만 나는 종이책의 느낌이 더 좋다.", "Elektron kitobni olib yurish qulay, lekin menga qogʻoz kitob koʻproq yoqadi.", ["글쓴이가 좋아하는 것은?", "종이책", "전자책", "잡지"]]]}, {"name": "시간 관리", "texts": [["시간 관리", "해야 할 일을 적어 두면 중요한 일을 잊지 않고 시간을 아낄 수 있다.", "Qilinadigan ishlarni yozib qoʻysak, muhimini unutmaymiz va vaqtni tejaymiz.", ["좋은 점은?", "시간 절약", "돈 벌기", "친구 사귀기"]]]}], "4A": [{"name": "진로 선택", "texts": [["진로 선택", "남들이 좋다는 직업보다 자신이 잘할 수 있는 일을 찾는 것이 먼저이다.", "Boshqalar maqtagan kasbdan koʻra, oʻzing uddalaydigan ishni topish birinchi oʻrinda.", ["먼저 해야 할 일은?", "잘할 수 있는 일 찾기", "유명한 회사 찾기", "남의 말 따르기"]]]}, {"name": "운동과 건강", "texts": [["운동과 건강", "무리한 운동은 오히려 몸을 해칠 수 있으므로 자신의 체력에 맞게 해야 한다.", "Ortiqcha mashq aksincha zarar qilishi mumkin, shuning uchun kuchga yarasha shugʻullanish kerak.", ["운동은 어떻게 해야 해요?", "체력에 맞게", "최대한 많이", "밤에만"]]]}, {"name": "스포츠 정신", "texts": [["스포츠 정신", "경기에서 이기는 것도 중요하지만 상대를 존중하는 태도가 더 값지다.", "Musobaqada yutish muhim, lekin raqibni hurmat qilish undan qimmatliroq.", ["더 값진 것은?", "상대 존중", "승리", "상금"]]]}, {"name": "남녀 역할", "texts": [["남녀 역할", "과거와 달리 요즘은 집안일과 육아를 부부가 함께 나누는 가정이 늘고 있다.", "Ilgarigidan farqli, hozir uy ishi va bola tarbiyasini er-xotin boʻlishadigan oilalar koʻpaymoqda.", ["늘고 있는 가정은?", "일을 나누는 가정", "혼자 일하는 가정", "대가족"]]]}, {"name": "속담", "texts": [["속담", "'티끌 모아 태산'은 작은 것도 꾸준히 모으면 큰 것이 된다는 뜻이다.", "\"Tomchi-tomchi koʻl boʻlur\" maqoli: kichik narsa muntazam yigʻilsa, kattaga aylanadi.", ["속담의 교훈은?", "꾸준히 모으기", "산에 오르기", "청소하기"]]]}, {"name": "공연 관람", "texts": [["공연 관람", "공연 중에는 휴대폰을 끄고 사진 촬영을 삼가야 한다.", "Tomosha vaqtida telefonni oʻchirib, suratga olishdan tiyilish kerak.", ["해서는 안 되는 것은?", "사진 촬영", "박수", "앉기"]]]}, {"name": "선의의 거짓말", "texts": [["선의의 거짓말", "상대를 배려한 거짓말은 괜찮다는 사람도 있지만 신뢰를 잃을 수 있다는 의견도 있다.", "Ayrimlar yaxshi niyatli yolgʻon mumkin deydi, boshqalar esa ishonch yoʻqolishi mumkin deb hisoblaydi.", ["반대 의견의 이유는?", "신뢰를 잃을 수 있어서", "재미가 없어서", "돈이 들어서"]]]}, {"name": "대중문화", "texts": [["대중문화", "한국 드라마의 인기로 촬영지를 찾는 외국인 관광객이 크게 증가했다.", "Koreys seriallari mashhurligi bilan suratga olish joylariga keluvchi xorijiy sayyohlar keskin koʻpaydi.", ["증가한 것은?", "외국인 관광객", "영화관", "배우의 나이"]]]}], "4B": [{"name": "청소년 문화", "texts": [["청소년 문화", "청소년들은 짧은 영상을 통해 정보를 얻지만 내용이 정확한지 확인할 필요가 있다.", "Oʻsmirlar qisqa videolardan maʼlumot oladi, lekin uning toʻgʻriligini tekshirish kerak.", ["필요한 것은?", "정확성 확인", "영상 늘리기", "빨리 보기"]]]}, {"name": "문화유산", "texts": [["문화유산", "문화유산은 한번 훼손되면 되돌리기 어려우므로 미리 보호해야 한다.", "Madaniy merosga bir shikast yetsa, tiklash qiyin, shu sabab oldindan asrash kerak.", ["미리 보호하는 이유는?", "되돌리기 어려워서", "값이 싸서", "새것이라서"]]]}, {"name": "환경 단체", "texts": [["환경 단체", "한 환경 단체는 비닐봉지 대신 장바구니를 쓰자는 운동을 벌이고 있다.", "Bir ekologik tashkilot salafan paket oʻrniga mato xalta ishlatishga chorlayapti.", ["권하는 것은?", "장바구니", "비닐봉지", "종이컵"]]]}, {"name": "발명", "texts": [["발명", "불편함을 그냥 넘기지 않고 해결하려는 태도에서 많은 발명품이 나왔다.", "Koʻp ixtirolar noqulaylikka koʻz yummay, uni hal qilishga intilishdan tugʻilgan.", ["발명의 출발점은?", "불편함 해결", "우연한 잠", "많은 돈"]]]}, {"name": "외모", "texts": [["외모", "외모를 지나치게 중시하는 분위기는 자신감을 떨어뜨리고 불필요한 소비를 부추긴다.", "Tashqi koʻrinishga haddan ortiq eʼtibor ishonchni pasaytiradi va keraksiz xarajatga undaydi.", ["문제점은?", "불필요한 소비", "건강 증진", "저축 증가"]]]}, {"name": "예술 감상", "texts": [["예술 감상", "작품을 감상할 때 정답을 찾기보다 자신이 느낀 점에 집중해 보는 것이 좋다.", "Asarni tomosha qilganda toʻgʻri javob izlagandan koʻra, oʻz taassurotingizga eʼtibor bergan yaxshi.", ["권하는 감상법은?", "느낀 점에 집중", "가격 알아보기", "빨리 지나가기"]]]}, {"name": "기후 변화", "texts": [["기후 변화", "지구의 기온이 오르면서 가뭄과 홍수 같은 재해가 잦아지고 있다.", "Yer harorati koʻtarilishi bilan qurgʻoqchilik va toshqin kabi ofatlar tez-tez boʻlmoqda.", ["잦아지는 것은?", "자연재해", "눈 축제", "풍년"]]]}, {"name": "여론", "texts": [["여론", "다양한 의견을 접하지 않으면 자신의 생각만 옳다고 믿기 쉽다.", "Turli fikrlar bilan tanishmasak, faqat oʻzimizniki toʻgʻri deb oʻylash oson.", ["필요한 태도는?", "다양한 의견 듣기", "한 가지만 보기", "대화 피하기"]]]}], "5A": [{"name": "첫인상", "texts": [["첫인상", "첫인상은 짧은 시간에 형성되지만 바꾸는 데에는 오랜 시간이 걸린다.", "Ilk taassurot tez shakllanadi, lekin uni oʻzgartirishga koʻp vaqt ketadi.", ["첫인상의 특징은?", "바꾸기 어렵다", "쉽게 사라진다", "필요 없다"]]]}, {"name": "성격 유형", "texts": [["성격 유형", "사람의 성격을 몇 가지 유형으로만 나누면 개인의 다양한 면을 놓칠 수 있다.", "Odam feʼlini bir nechta turga ajratsak, shaxsning turfa qirralari eʼtibordan chetda qolishi mumkin.", ["글쓴이의 태도는?", "유형 나누기에 신중하다", "유형을 맹신한다", "성격은 없다고 본다"]]]}, {"name": "이상형", "texts": [["이상형", "예전에는 조건을 중시했으나 점차 대화가 통하는 사람을 원하게 되었다.", "Ilgari shartlarga qaraganman, asta-sekin fikri mos odamni istaydigan boʻldim.", ["지금 원하는 사람은?", "대화가 통하는 사람", "돈이 많은 사람", "키가 큰 사람"]]]}, {"name": "가족의 변화", "texts": [["가족의 변화", "일인 가구가 늘면서 소포장 식품과 소형 가전의 수요도 함께 증가했다.", "Yolgʻiz yashovchilar koʻpaygach, kichik qadoqli oziq-ovqat va ixcham texnikaga talab ham oshdi.", ["수요가 늘어난 것은?", "소형 가전", "대형 냉장고", "대형 식탁"]]]}, {"name": "행복의 조건", "texts": [["행복의 조건", "소득이 늘어난다고 해서 행복이 반드시 비례하여 커지는 것은 아니다.", "Daromad oshsa, baxt ham albatta shunga mutanosib ortadi degani emas.", ["글의 내용은?", "돈이 행복을 보장하지 않는다", "돈이 곧 행복이다", "소득은 늘지 않는다"]]]}, {"name": "취업 준비", "texts": [["취업 준비", "기업들은 학력보다 실무 경험과 문제 해결 능력을 중시하는 추세이다.", "Korxonalar diplomdan koʻra amaliy tajriba va muammo yechish qobiliyatini qadrlamoqda.", ["중시하는 것은?", "실무 경험", "출신 지역", "외모"]]]}, {"name": "평생 교육", "texts": [["평생 교육", "기술이 빠르게 변하는 시대에는 졸업 후에도 배움을 이어 가야 한다.", "Texnologiya tez oʻzgarayotgan davrda bitirgandan keyin ham oʻqishni davom ettirish kerak.", ["주장은?", "계속 배워야 한다", "졸업이면 충분하다", "기술은 안 변한다"]]]}, {"name": "한국의 멋", "texts": [["한국의 멋", "한옥의 처마는 여름의 강한 햇빛은 막고 겨울의 햇볕은 들어오게 한다.", "Hanok tomi yozda kuchli quyoshni toʻsadi, qishda esa nurni ichkariga oʻtkazadi.", ["처마의 역할은?", "햇빛 조절", "소리 차단", "물 저장"]]]}], "5B": [{"name": "가짜 뉴스", "texts": [["가짜 뉴스", "자극적인 제목의 기사일수록 출처를 확인한 뒤에 공유해야 한다.", "Sarlavhasi shov-shuvli xabarni manbasini tekshirgandan keyingina ulashish kerak.", ["공유 전에 할 일은?", "출처 확인", "댓글 달기", "제목 바꾸기"]]]}, {"name": "광고", "texts": [["광고", "광고는 정보를 제공하기도 하지만 필요 없는 욕구를 만들어 내기도 한다.", "Reklama maʼlumot beradi, ayni paytda keraksiz istak ham uygʻotadi.", ["부정적인 면은?", "불필요한 욕구 자극", "정보 제공", "선택 도움"]]]}, {"name": "주거 문화", "texts": [["주거 문화", "집을 재산이 아닌 삶의 공간으로 보자는 인식이 점차 확산되고 있다.", "Uyni mulk emas, hayot makoni deb qarash tushunchasi tobora yoyilmoqda.", ["확산되는 인식은?", "집은 삶의 공간", "집은 투자 수단", "집은 필요 없다"]]]}, {"name": "음식 문화", "texts": [["음식 문화", "발효 음식인 김치는 오래 보관할 수 있을 뿐 아니라 영양도 풍부하다.", "Achitilgan taom boʻlmish kimchi uzoq saqlanadi va toʻyimli ham.", ["김치의 장점은?", "보관과 영양", "조리가 불필요", "단맛"]]]}, {"name": "도시 문제", "texts": [["도시 문제", "인구가 대도시에 집중되면 교통 혼잡과 주택난이 심해진다.", "Aholi yirik shaharlarda toʻplansa, tirbandlik va uy-joy tanqisligi kuchayadi.", ["원인은?", "인구 집중", "인구 감소", "농업 발달"]]]}, {"name": "운명", "texts": [["운명", "같은 어려움을 겪어도 그것을 어떻게 받아들이느냐에 따라 삶은 달라진다.", "Bir xil qiyinchilikni boshdan kechirsa ham, unga munosabatga qarab hayot har xil boʻladi.", ["삶을 바꾸는 것은?", "받아들이는 태도", "운", "나이"]]]}, {"name": "역사 이야기", "texts": [["역사 이야기", "역사를 배우는 것은 과거를 외우는 일이 아니라 현재를 이해하는 일이다.", "Tarix oʻrganish oʻtmishni yodlash emas, bugunni tushunishdir.", ["역사 공부의 목적은?", "현재 이해", "연도 암기", "여행"]]]}, {"name": "과학 윤리", "texts": [["과학 윤리", "새로운 기술은 편리함을 주지만 윤리적 기준이 마련되지 않으면 위험할 수 있다.", "Yangi texnologiya qulaylik beradi, lekin axloqiy mezon boʻlmasa, xavfli boʻlishi mumkin.", ["필요한 것은?", "윤리적 기준", "더 빠른 속도", "비밀 유지"]]]}], "6A": [{"name": "기억", "texts": [["기억", "기억은 있는 그대로 저장되는 것이 아니라 떠올릴 때마다 다시 구성된다.", "Xotira aynan saqlanib turmaydi, har eslaganda qayta tuziladi.", ["기억의 특징은?", "다시 구성된다", "절대 안 변한다", "모두 사라진다"]]]}, {"name": "역설", "texts": [["역설", "선택의 폭이 넓어질수록 오히려 만족도가 낮아지는 역설이 나타나기도 한다.", "Tanlov qanchalik koʻpaysa, aksincha qoniqish pasayadigan paradoks ham uchraydi.", ["역설의 내용은?", "선택이 많으면 덜 만족", "선택이 적으면 불가능", "만족은 늘 같다"]]]}, {"name": "풍자", "texts": [["풍자", "풍자는 웃음이라는 형식을 빌려 사회의 모순을 날카롭게 드러낸다.", "Hajv kulgi shaklida jamiyat ziddiyatlarini keskin fosh qiladi.", ["풍자의 목적은?", "모순 드러내기", "잠 재우기", "사실 숨기기"]]]}, {"name": "고전 읽기", "texts": [["고전 읽기", "고전이 오늘날에도 읽히는 까닭은 시대를 초월하는 질문을 던지기 때문이다.", "Mumtoz asarlar bugun ham oʻqilishiga sabab, ular zamonlar osha dolzarb savollar qoʻyadi.", ["고전이 읽히는 이유는?", "시대를 넘는 질문", "짧은 분량", "최신 유행"]]]}, {"name": "향수", "texts": [["향수", "고향에 대한 그리움은 장소 자체보다 그곳에서 보낸 시간을 향한 것일지도 모른다.", "Ona yurt sogʻinchi joyning oʻziga emas, u yerda kechgan vaqtga qaratilgandir balki.", ["그리움의 대상은?", "보낸 시간", "새 건물", "날씨"]]]}, {"name": "객관성", "texts": [["객관성", "관찰자가 가진 전제에 따라 같은 현상도 전혀 다르게 해석될 수 있다.", "Kuzatuvchining dastlabki qarashlariga koʻra bir hodisa butunlay boshqacha talqin qilinishi mumkin.", ["해석에 영향을 주는 것은?", "관찰자의 전제", "키", "이름"]]]}, {"name": "침묵", "texts": [["침묵", "때로는 침묵이 수많은 말보다 더 깊은 공감을 전하기도 한다.", "Baʼzan sukut koʻp soʻzdan ham chuqurroq hamdardlikni yetkazadi.", ["침묵이 전할 수 있는 것은?", "깊은 공감", "정확한 숫자", "큰 소리"]]]}, {"name": "진보", "texts": [["진보", "기술의 진보가 곧 인간 삶의 진보를 의미한다고 단정하기는 어렵다.", "Texnika taraqqiyoti inson hayotining taraqqiyoti degani, deb uzil-kesil aytish qiyin.", ["글쓴이의 입장은?", "단정할 수 없다", "항상 같다", "기술은 퇴보한다"]]]}], "6B": [{"name": "최저 임금", "texts": [["최저 임금", "최저 임금 인상은 노동자의 소득을 높이지만 영세 업체의 부담을 키울 수 있다.", "Eng kam ish haqini oshirish ishchi daromadini koʻtaradi, lekin mayda korxonalar yukini ogʻirlashtirishi mumkin.", ["우려되는 점은?", "영세 업체 부담", "소득 증가", "휴일 감소"]]]}, {"name": "법과 정의", "texts": [["법과 정의", "법이 사회 변화를 따라가지 못하면 정의를 실현하기 어려워진다.", "Qonun jamiyat oʻzgarishidan orqada qolsa, adolatni qaror toptirish qiyinlashadi.", ["필요한 것은?", "법의 개선", "법의 폐지", "변화 금지"]]]}, {"name": "정보 격차", "texts": [["정보 격차", "디지털 기기에 익숙하지 않은 계층이 소외되지 않도록 지원이 뒤따라야 한다.", "Raqamli qurilmalarga koʻnikmagan qatlam chetda qolmasligi uchun koʻmak boʻlishi shart.", ["지원 대상은?", "기기에 익숙하지 않은 계층", "개발자", "청소년 선수"]]]}, {"name": "에너지 정책", "texts": [["에너지 정책", "재생 에너지 확대는 불가피하나 안정적인 공급 방안도 함께 마련해야 한다.", "Qayta tiklanuvchi energiyani kengaytirish muqarrar, ammo barqaror taʼminot choralari ham kerak.", ["함께 필요한 것은?", "안정적 공급", "사용 증가", "수입 중단"]]]}, {"name": "세대 갈등", "texts": [["세대 갈등", "세대 간 갈등을 완화하려면 서로가 자란 환경을 이해하려는 노력이 필요하다.", "Avlodlar ziddiyatini yumshatish uchun bir-birining ulgʻaygan sharoitini tushunishga intilish lozim.", ["갈등 완화 방법은?", "환경 이해하기", "대화 끊기", "나이 따지기"]]]}, {"name": "세계 무역", "texts": [["세계 무역", "특정 국가에 대한 의존도가 높으면 외부 충격에 취약해질 수밖에 없다.", "Bir davlatga qaramlik yuqori boʻlsa, tashqi zarbalarga zaif boʻlish muqarrar.", ["위험 요인은?", "높은 의존도", "다양한 거래처", "많은 저축"]]]}, {"name": "공공성", "texts": [["공공성", "의료와 교육은 수익성만으로 평가해서는 안 되는 영역이다.", "Tibbiyot va taʼlim faqat foydasi bilan baholanmasligi kerak boʻlgan sohalar.", ["글의 주장은?", "수익만 따지면 안 된다", "이익이 최우선이다", "모두 없애야 한다"]]]}, {"name": "시민 의식", "texts": [["시민 의식", "제도가 아무리 훌륭해도 시민의 참여가 없으면 실효성을 거두기 어렵다.", "Tizim qanchalik yaxshi boʻlmasin, fuqarolar ishtirokisiz samara berishi qiyin.", ["실효성에 필요한 것은?", "시민 참여", "비싼 건물", "긴 문서"]]]}]};
+const $ = id => document.getElementById(id);
+let users = Object.create(null), me = "";
+try { Object.assign(users, JSON.parse(localStorage.getItem("reyting2"))); } catch (e) {}
+
+function el(tag, parent, text, cls) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  parent.appendChild(e);
+  return e;
+}
+function clear(title) {
+  $("page").innerHTML = "";
+  el("h2", $("page"), title);
+  window.scrollTo(0, 0);
+}
+function back(text, action) {
+  el("button", el("div", $("page"), "", "row"), text).onclick = action;
+}
+
+function home() {
+  clear("Bosqichingizni tanlang");
+  const grid = el("div", $("page"), "", "grid");
+  Object.entries(DATA).forEach(([level, units]) => {
+    const b = el("button", grid, level, "level");
+    el("small", b, units.length + " ta mavzu");
+    b.onclick = () => topics(level);
+  });
+  rating();
+}
+
+function topics(level) {
+  clear(level + " · mavzular");
+  back("← Bosqichlar", home);
+  const list = el("div", $("page"), "", "list");
+  DATA[level].forEach((u, n) =>
+    el("button", list, (n + 1) + ". " + u.name).onclick = () => reading(level, n));
+}
+
+function reading(level, n) {
+  const unit = DATA[level][n], id = level + "|" + n, quiz = [];
+  let checked = false;
+  clear(level + " · " + unit.name);
+  back("← Mavzular", () => topics(level));
+
+  unit.texts.forEach(([title, ko, uz, ...questions]) => {
+    const card = el("article", $("page"));
+    el("h3", card, title);
+    el("p", card, ko, "ko");
+    const tr = el("p", card, uz, "uz");
+    tr.hidden = true;
+    questions.forEach(([question, right, ...wrong]) => {
+      el("p", card, (quiz.length + 1) + ". " + question);
+      const row = el("div", card, "", "row");
+      const q = { right, row, tr, picked: null };
+      quiz.push(q);
+      [right, ...wrong].sort(() => Math.random() - 0.5).forEach(option => {
+        const b = el("button", row, option);
+        b.onclick = () => {
+          if (checked) return;
+          q.picked = option;
+          [...row.children].forEach(c => c.className = c === b ? "on" : "");
+        };
+      });
+    });
+  });
+
+  const actions = el("div", $("page"), "", "row");
+  const result = el("p", $("page"), "", "row");
+  result.style.color = "#f1ede4";
+  el("button", actions, "✔ Tekshirish", "on").onclick = () => {
+    if (checked) return;
+    me = $("name").value.trim();
+    if (!me) { result.textContent = "Avval yuqoriga ismingizni yozing."; return; }
+    if (quiz.some(q => q.picked === null)) { result.textContent = "Hamma savolni belgilang."; return; }
+    checked = true;
+    let score = 0;
+    quiz.forEach(q => {
+      if (q.picked === q.right) score++;
+      q.tr.hidden = false;
+      [...q.row.children].forEach(b => {
+        b.disabled = true;
+        b.className = b.textContent === q.right ? "good" : b.textContent === q.picked ? "bad" : "";
+      });
+    });
+    users[me] = users[me] || {};
+    if (!(id in users[me])) users[me][id] = score;
+    try { localStorage.setItem("reyting2", JSON.stringify(users)); } catch (e) {}
+    result.textContent = "Natija: " + score + " / " + quiz.length + " (reytingga birinchi urinish kiradi)";
+    rating();
+  };
+  el("button", actions, "🔄 Qayta ishlash").onclick = () => reading(level, n);
+  if (n < DATA[level].length - 1)
+    el("button", actions, "Keyingi mavzu →").onclick = () => reading(level, n + 1);
+}
+
+function rating() {
+  const old = $("rating");
+  if (old) old.remove();
+  const list = Object.entries(users)
+    .map(([name, r]) => [name, Object.values(r).reduce((a, b) => a + b, 0)])
+    .sort((a, b) => b[1] - a[1]);
+  if (!list.length) return;
+  const card = el("article", $("page"));
+  card.id = "rating";
+  el("h3", card, "🏆 Reyting");
+  const table = el("table", card);
+  list.forEach(([name, total], k) => {
+    const row = table.insertRow();
+    if (name === me) row.className = "me";
+    row.insertCell().textContent = ["🥇", "🥈", "🥉"][k] || k + 1;
+    row.insertCell().textContent = name;
+    row.insertCell().textContent = total + " ball";
+  });
+}
+home();
+</script>
+<script src="auth.js"></script>
+</body>
+</html>

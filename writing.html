@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPIK II Writing: 51–53 | Next Step Korea</title>
+<style>
+:root{--ink:#17233b;--mut:#5d6880;--bg:#f3f5f9;--card:#fff;--line:#dbe0ea;--blue:#2348b8;--red:#c02f3c;--green:#18764a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:860px;margin:auto;padding:16px}
+h1{font-size:1.45rem;margin:8px 0}h2{font-size:1.15rem;margin:0 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer}
+button.on,button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+textarea,input[type=text]{width:100%;font:1.05rem/1.9 "Noto Sans KR",system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+textarea{min-height:260px;resize:vertical}
+.ko{font-family:"Noto Sans KR",system-ui,sans-serif;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.mut{color:var(--mut);font-size:.9rem}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.3rem;margin-right:auto}
+.over{color:var(--red)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+.chart{border:1px solid var(--line);border-radius:10px;padding:12px}
+.bar{display:grid;grid-template-columns:82px 1fr 52px;gap:8px;align-items:center;font-size:.85rem;margin-top:6px}
+.bar i{display:block;height:16px;background:var(--blue);border-radius:4px}
+.score{font-size:2.4rem;font-weight:800;color:var(--blue)}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.crit>div,.err{border:1px solid var(--line);border-radius:10px;padding:10px}
+.err{margin:8px 0}.bad{color:var(--red)}.good{color:var(--green)}
+summary{cursor:pointer;color:var(--blue);margin-top:10px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="topik.html#2">← TOPIK II</a>
+  <h1>TOPIK II Writing: 51, 52, 53</h1>
+  <p class="mut">Javob yozing, so‘ng namunaviy javob bilan solishtiring.</p>
+  <nav class="row">
+    <button id="tabPractice" class="on">Mashq</button><button id="tabMine">Yuborganlarim va baholar</button>
+  </nav>
+  <section id="mine" class="hide"></section>
+  <section id="practice">
+    <div class="row card" id="qlist"></div>
+    <div class="card" id="question"></div>
+    <div class="card">
+      <div class="row"><span class="timer" id="time" aria-live="off"></span>
+        <button id="start">Boshlash</button><button id="treset">Taymerni tiklash</button></div>
+      <div id="inputs"></div>
+      <p class="mut" id="count"></p>
+      <div><label for="name">Ism va familiyangiz</label><input type="text" id="name" maxlength="60" autocomplete="name"></div>
+      <p><button class="main" id="send">O‘qituvchiga yuborish</button></p>
+      <div class="row"><button id="save">Saqlash</button><button id="retry">Qayta mashq qilish</button></div>
+      <p id="status" role="status"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+/* Savollar: brauzer ham, server ham shu fayldan o'qiydi. Barcha ma'lumotlar mashq uchun o'ylab topilgan. */
+(function (root) {
+  const I = {
+    b: {
+      ko: '※ [51~52] 다음 글의 ㉠과 ㉡에 알맞은 말을 각각 쓰시오. (각 10점)',
+      uz: 'Quyidagi matndagi ㉠ va ㉡ o‘rniga mos so‘zlarni alohida yozing. (10 ball)'
+    },
+    c: {
+      ko: '※ [53] 다음을 참고하여 글을 200~300자로 쓰시오. 단, 글의 제목은 쓰지 마시오. (30점)',
+      uz: 'Quyidagi ma’lumotlarga tayanib, 200–300 belgili matn yozing. Sarlavha yozmang. (30 ball)'
+    }
+  };
+  const Q = [
+    { id: '51-a', no: 51, type: 'blank', title: '빈칸 채우기: 교수님께 보내는 이메일', minutes: 5, instr: I.b,
+      ko: '제목: [문의] 기말 보고서 제출 기한에 대해 여쭙습니다\n\n김영수 교수님께\n안녕하십니까? 저는 교수님의 ‘한국 사회의 이해’ 수업을 듣고 있는 경영학과 2학년 딜노자입니다. 다름이 아니라 이번 학기 기말 보고서 때문에 메일을 드립니다. 교수님께서 수업 시간에 말씀하신 것처럼 보고서는 다음 주 금요일까지 ( ㉠ ). 그런데 제가 지난 주말에 갑자기 건강이 나빠져서 병원에 입원하게 되었습니다. 의사 선생님께서는 적어도 일주일은 쉬어야 한다고 하셨습니다. 그래서 정해진 기한 안에 보고서를 끝내기가 어려울 것 같습니다. 정말 죄송하지만 제출 날짜를 일주일만 ( ㉡ )? 필요하시면 병원에서 받은 확인서도 함께 보내 드리겠습니다. 바쁘시겠지만 답장 부탁드립니다.\n\n딜노자 올림',
+      uz: 'Mavzu: Yakuniy hisobot topshirish muddati haqida savol\n\nHurmatli professor Kim Yongsu!\nMen sizning “Koreys jamiyatini tushunish” darsingizda qatnashayotgan menejment yo‘nalishi 2-kurs talabasi Dilnozaman. Ushbu semestr yakuniy hisoboti yuzasidan yozyapman. Darsda aytganingizdek, hisobotni kelasi juma kunigacha ( ㉠ ). Ammo o‘tgan dam olish kunlari sog‘lig‘im birdan yomonlashib, shifoxonaga yotdim. Shifokor kamida bir hafta dam olishim kerakligini aytdi. Shu sababli hisobotni belgilangan muddatda tugatish qiyin bo‘ladi. Uzr, topshirish sanasini bir haftaga ( ㉡ )? Zarur bo‘lsa, shifoxona ma’lumotnomasini ham yuboraman. Javobingizni kutaman.\n\nHurmat bilan, Dilnoza',
+      model: { a: '제출해야 합니다', b: '미뤄 주실 수 있으신지요' } },
+    { id: '51-b', no: 51, type: 'blank', title: '빈칸 채우기: 도서관 안내문', minutes: 5, instr: I.b,
+      ko: '[안내] 시립 도서관 2층 열람실 공사 및 이용 시간 변경\n\n항상 저희 도서관을 이용해 주시는 시민 여러분께 감사드립니다. 낡은 시설을 새롭게 바꾸기 위해 다음 달 3일부터 2주 동안 2층 열람실 공사를 할 예정입니다. 따라서 공사 기간에는 2층 열람실을 ( ㉠ ). 공부할 자리가 필요하신 분은 1층 자료실이나 3층 휴게실을 이용하시기 바랍니다. 또한 이 기간에는 도서관 문을 닫는 시간이 밤 10시에서 저녁 7시로 앞당겨집니다. 책을 빌리신 분들 중에서 반납일이 공사 기간에 포함되는 분은 도서관이 문을 닫은 후에는 1층 입구에 있는 무인 반납함에 ( ㉡ ). 이용에 불편을 드려 죄송합니다. 더 좋은 환경으로 찾아뵙겠습니다.',
+      uz: '[E’lon] Shahar kutubxonasi 2-qavat o‘quv zalida ta’mirlash va ish vaqti o‘zgarishi\n\nKutubxonamizdan foydalanayotgan fuqarolarga rahmat. Eski jihozlarni yangilash uchun kelasi oyning 3-sanasidan 2 hafta davomida 2-qavat o‘quv zali ta’mirlanadi. Shu sababli ta’mirlash davrida 2-qavat zalidan ( ㉠ ). O‘qish uchun joy kerak bo‘lsa, 1-qavat fondi yoki 3-qavat dam olish xonasidan foydalaning. Bu davrda yopilish vaqti 22:00 dan 19:00 ga ko‘chadi. Kitob qaytarish muddati shu davrga to‘g‘ri kelganlar kutubxona yopilgach, kirishdagi avtomatik qutiga ( ㉡ ). Noqulaylik uchun uzr. Yanada yaxshi sharoit bilan kutib olamiz.',
+      model: { a: '이용할 수 없습니다', b: '책을 넣어 주시기 바랍니다' } },
+    { id: '52-a', no: 52, type: 'blank', title: '문장 완성하기: 잠과 기억', minutes: 5, instr: I.b,
+      ko: '많은 학생들이 중요한 시험을 앞두고 잠을 줄여 가며 공부한다. 잠을 적게 자면 그만큼 공부할 수 있는 시간이 늘어난다고 생각하기 때문이다. 그러나 전문가들의 설명에 따르면 이러한 방법은 오히려 ( ㉠ ). 우리의 뇌는 잠을 자는 동안에 낮에 배운 내용을 정리해서 오래 기억할 수 있도록 저장한다. 따라서 잠이 부족하면 열심히 공부한 내용도 쉽게 잊어버리게 된다. 그러므로 배운 것을 오래 기억하려면 공부하는 시간을 늘리는 것도 중요하지만 무엇보다 ( ㉡ ).',
+      uz: 'Ko‘p o‘quvchilar muhim imtihon oldidan uyquni qisqartirib o‘qiydi, chunki kam uxlasa, o‘qishga vaqt ko‘payadi deb o‘ylaydi. Biroq mutaxassislarga ko‘ra, bu usul aksincha ( ㉠ ). Miyamiz uxlayotganda kunduzi o‘rganilganlarni tartiblab, uzoq eslab qolinadigan qilib saqlaydi. Demak, uyqu yetishmasa, qunt bilan o‘qilgan narsa ham tez unutiladi. Shuning uchun o‘rganganni uzoq eslab qolish uchun o‘qish vaqtini ko‘paytirish ham muhim, ammo eng avvalo ( ㉡ ).',
+      model: { a: '공부에 방해가 될 수 있다고 한다', b: '잠을 충분히 자야 한다' } },
+    { id: '52-b', no: 52, type: 'blank', title: '문장 완성하기: 칭찬의 방법', minutes: 5, instr: I.b,
+      ko: '흔히 사람들은 아이를 칭찬하면 할수록 좋다고 생각한다. 칭찬을 받은 아이는 자신감이 생기고 더 잘하려고 노력하기 때문이다. 그러나 모든 칭찬이 아이에게 ( ㉠ ). 예를 들어 “너는 정말 똑똑하구나.”와 같이 타고난 능력을 칭찬하면 아이는 오히려 실패를 두려워하게 될 수 있다. 똑똑하지 않다는 평가를 받을까 봐 어려운 일에는 아예 도전하지 않으려고 하는 것이다. 반면에 “끝까지 열심히 했구나.”처럼 과정을 칭찬받은 아이는 실패해도 다시 시도한다. 따라서 아이를 칭찬할 때는 결과나 타고난 능력보다 ( ㉡ ).',
+      uz: 'Odatda odamlar bolani qancha ko‘p maqtasa, shuncha yaxshi deb o‘ylaydi, chunki maqtov olgan bolada ishonch paydo bo‘ladi va u yanada intiladi. Biroq har qanday maqtov ham bolaga ( ㉠ ). Masalan, “Juda aqllisan” kabi tug‘ma qobiliyat maqtalsa, bola muvaffaqiyatsizlikdan qo‘rqib qolishi mumkin: aqlli emas deyilishidan cho‘chib, qiyin ishga urinmaydi. “Oxirigacha tirishding” kabi jarayoni maqtalgan bola esa yana urinib ko‘radi. Shuning uchun bolani maqtaganda natija yoki qobiliyatdan ko‘ra ( ㉡ ).',
+      model: { a: '좋은 영향을 주는 것은 아니다', b: '노력하는 과정을 칭찬하는 것이 좋다' } },
+    { id: '53-a', no: 53, type: 'essay', title: '자료 설명하기: 1인 가구의 증가', minutes: 15, instr: I.c,
+      ko: '‘1인 가구의 변화’에 대해 아래의 자료를 모두 활용하여 쓰시오. 1인 가구 수의 변화를 설명하고, 2025년 연령대별 비율을 비교한 뒤, 증가 원인과 앞으로의 전망을 포함해야 합니다.\n\n조사 기관: 생활문화연구원 (가상 자료)',
+      uz: '“Yolg‘iz yashovchi xonadonlarning o‘zgarishi” haqida barcha ma’lumotdan foydalanib yozing: sonining o‘zgarishi, 2025-yilda yosh guruhlari ulushini taqqoslash, o‘sish sabablari va kelajak prognozi bo‘lishi shart.\n\n만 = 10 000; 원인 — sabablar; 전망 — prognoz.',
+      charts: [
+        { title: '1인 가구 수', unit: '만 가구', data: [['2005년', 320], ['2015년', 520], ['2025년', 800]] },
+        { title: '2025년 연령대별 비율', unit: '%', data: [['20대 이하', 20], ['30대', 17], ['40·50대', 29], ['60대 이상', 34]] }],
+      notes: [['증가 원인', '결혼에 대한 생각의 변화, 평균 수명 증가로 혼자 사는 노인 증가'], ['전망', '2035년에는 900만 가구가 될 것']],
+      model: { text: '생활문화연구원의 조사에 따르면 1인 가구 수는 2005년 320만 가구에서 2015년 520만 가구로 늘었고 2025년에는 800만 가구로 크게 증가했다. 2025년의 연령대별 비율을 보면 60대 이상이 34%로 가장 높았으며 40·50대가 29%, 20대 이하가 20%, 30대가 17%로 그 뒤를 이었다. 이처럼 1인 가구가 증가한 원인은 결혼에 대한 생각이 변화하고 평균 수명이 늘면서 혼자 사는 노인이 많아졌기 때문이다. 이러한 추세가 계속된다면 2035년에는 1인 가구가 900만 가구에 이를 것으로 전망된다.' } },
+    { id: '53-b', no: 53, type: 'essay', title: '자료 설명하기: 배달 음식 시장', minutes: 15, instr: I.c,
+      ko: '‘배달 음식 시장의 변화’에 대해 아래의 자료를 모두 활용하여 쓰시오. 시장 규모의 변화를 설명하고, 소비자가 배달 음식을 이용하는 이유를 비교한 뒤, 시장이 커진 원인과 예상되는 문제점을 포함해야 합니다.\n\n조사 기관: 생활경제연구소 (가상 자료)',
+      uz: '“Yetkazib beriladigan taomlar bozorining o‘zgarishi” haqida barcha ma’lumotdan foydalanib yozing: bozor hajmi o‘zgarishi, foydalanish sabablarini taqqoslash, bozor o‘sishi sabablari va kutilayotgan muammo bo‘lishi shart.\n\n조 원 = trillion von; 원인 — sabablar; 문제점 — muammo.',
+      charts: [
+        { title: '배달 음식 시장 규모', unit: '조 원', data: [['2017년', 3], ['2020년', 17], ['2023년', 26]] },
+        { title: '배달 음식 이용 이유', unit: '%', data: [['간편해서', 52], ['시간 절약', 28], ['다양한 메뉴', 15], ['기타', 5]] }],
+      notes: [['시장 성장 원인', '스마트폰 주문 서비스의 발달, 1인 가구의 증가'], ['예상되는 문제점', '일회용품 사용 증가로 인한 환경 오염']],
+      model: { text: '생활경제연구소의 조사 결과 배달 음식 시장 규모는 2017년 3조 원에서 2020년 17조 원으로 급증했으며 2023년에는 26조 원에 달했다. 배달 음식을 이용하는 이유로는 ‘간편해서’가 52%로 절반을 넘었고 ‘시간 절약’이 28%, ‘다양한 메뉴’가 15%, 기타가 5%로 나타났다. 이렇게 시장이 성장한 원인으로는 스마트폰 주문 서비스의 발달과 1인 가구의 증가를 들 수 있다. 그러나 앞으로 일회용품 사용이 늘어나 환경 오염이 심해지는 문제가 생길 것으로 예상된다.' } }
+  ];
+  if (typeof module !== 'undefined') module.exports = Q; else root.QUESTIONS = Q;
+})(this);
+QUESTIONS.push(...(function(){
+const B = QUESTIONS[0].instr, C = QUESTIONS.find(q => q.type === 'essay').instr;
+const blank = (id, title, ko, uz, a, b) => ({ id, no: +id.slice(0, 2), type: 'blank', title, minutes: 5, instr: B, ko, uz, model: { a, b } });
+const essay = (id, title, ko, uz, charts, notes, text) => ({ id, no: 53, type: 'essay', title, minutes: 15, instr: C, ko, uz, charts, notes, model: { text } });
+return [
+blank('51-c', '빈칸 채우기: 모임 날짜 변경', '[동아리 게시판] 정기 모임 날짜 변경 안내\n\n안녕하세요? 사진 동아리 회장 김민수입니다. 원래 이번 달 정기 모임은 15일 금요일 저녁에 학생회관에서 할 예정이었습니다. 그런데 그날 학생회관에서 학교 행사가 열려서 동아리 방을 ( ㉠ ). 그래서 모임을 다음 주 금요일인 22일로 옮기려고 합니다. 시간과 장소는 이전과 같습니다. 혹시 22일에 참석하기 어려운 분이 계시면 이번 주까지 저에게 미리 ( ㉡ ). 참석 인원을 확인한 후에 간식을 준비하겠습니다. 감사합니다.',
+ '[Klub e’loni] Oylik uchrashuv sanasi o‘zgardi. Uchrashuv 15-kuni juma oqshomida talabalar uyida bo‘lishi kerak edi. Ammo o‘sha kuni u yerda universitet tadbiri bo‘lgani uchun klub xonasidan ( ㉠ ). Uchrashuv 22-kunga ko‘chiriladi. 22-kuni kela olmaydiganlar shu hafta oxirigacha menga oldindan ( ㉡ ).', '사용할 수 없게 되었습니다', '연락해 주시기 바랍니다'),
+blank('51-d', '빈칸 채우기: 분실물 문의', '[문의 게시판] 지갑을 찾습니다\n\n안녕하세요? 어제 오후 세 시쯤 도서관 2층 열람실에서 공부를 하다가 지갑을 ( ㉠ ). 집에 돌아온 후에야 지갑이 없다는 것을 알게 되었습니다. 지갑은 검은색이고 안에는 학생증과 은행 카드가 들어 있습니다. 학생증이 없으면 시험을 볼 수 없기 때문에 꼭 찾아야 합니다. 혹시 제 지갑을 보시거나 가지고 계신 분은 아래 번호로 ( ㉡ ). 작게나마 꼭 사례하겠습니다.',
+ '[So‘rov] Hamyonimni qidiryapman. Kecha soat 15:00 atrofida kutubxona 2-qavatida o‘qiyotib hamyonimni ( ㉠ ). Yo‘qligini uyga qaytgach bildim. Qora hamyon, ichida talaba guvohnomasi va bank kartasi bor. Guvohnomasiz imtihonga kirib bo‘lmaydi. Hamyonimni ko‘rgan yoki olib qo‘ygan kishi quyidagi raqamga ( ㉡ ).', '잃어버렸습니다', '연락해 주시면 감사하겠습니다'),
+blank('51-e', '빈칸 채우기: 초대 메시지', '제목: 집들이에 초대합니다\n\n수진 씨, 그동안 잘 지냈어요? 저는 지난주에 학교 근처에 있는 새집으로 ( ㉠ ). 전에 살던 집보다 방도 넓고 교통도 편리해서 아주 마음에 들어요. 그래서 이번 주 토요일 저녁 여섯 시에 친한 친구들을 초대해서 집들이를 하려고 해요. 제가 우즈베키스탄 음식을 만들 테니까 꼭 와서 같이 먹어요. 그런데 혹시 못 먹는 음식이 있으면 미리 ( ㉡ )? 음식을 준비할 때 참고할게요. 답장 기다릴게요.',
+ 'Uy to‘yiga taklif. O‘tgan hafta universitet yaqinidagi yangi uyga ( ㉠ ). Xonasi keng, transport qulay. Shanba 18:00 da do‘stlarni chaqiryapman, o‘zbek taomlari pishiraman. Yeyolmaydigan taomingiz bo‘lsa, oldindan ( ㉡ )?', '이사했어요', '말해 줄 수 있어요'),
+blank('52-c', '문장 완성하기: 운동과 시간', '건강을 위해 운동이 필요하다는 것은 누구나 알고 있다. 그러나 많은 사람들이 바쁘다는 이유로 운동을 ( ㉠ ). 운동을 하려면 한 시간 이상 따로 시간을 내야 한다고 생각하기 때문이다. 하지만 전문가들은 짧은 시간의 움직임도 건강에 도움이 된다고 말한다. 예를 들어 승강기 대신 계단을 이용하거나 점심을 먹은 후에 십 분 정도 걷는 것만으로도 효과를 볼 수 있다. 중요한 것은 한 번에 오래 운동하는 것이 아니라 ( ㉡ ).',
+ 'Sport kerakligini hamma biladi, ammo ko‘pchilik bandlikni sabab qilib sportni ( ㉠ ). Mutaxassislarga ko‘ra, qisqa harakat ham foydali: zinadan chiqish, tushlikdan keyin 10 daqiqa yurish. Muhimi bir yo‘la uzoq shug‘ullanish emas, balki ( ㉡ ).', '미루는 경우가 많다', '꾸준히 움직이는 것이다'),
+blank('52-d', '문장 완성하기: 색깔의 효과', '색깔은 사람의 기분과 행동에 영향을 준다. 예를 들어 빨간색은 식욕을 ( ㉠ ). 그래서 많은 음식점에서는 간판이나 실내를 꾸밀 때 빨간색을 자주 사용한다. 이와 반대로 파란색은 마음을 차분하게 만들고 식욕을 떨어뜨리는 것으로 알려져 있다. 따라서 음식을 적게 먹고 싶은 사람은 파란색 그릇을 사용하는 것이 도움이 될 수 있다. 이처럼 색깔의 특성을 잘 이용하면 우리는 생활 속에서 ( ㉡ ).',
+ 'Rang kayfiyat va xatti-harakatga ta’sir qiladi. Masalan, qizil rang ishtahani ( ㉠ ), shuning uchun oshxonalar uni ko‘p ishlatadi. Ko‘k rang esa tinchlantiradi va ishtahani pasaytiradi. Ranglar xususiyatidan to‘g‘ri foydalansak, hayotda ( ㉡ ).', '높이는 효과가 있다', '원하는 효과를 얻을 수 있다'),
+blank('52-e', '문장 완성하기: 실패의 의미', '사람들은 보통 실패를 피해야 할 나쁜 일이라고 생각한다. 그래서 실패할 가능성이 있는 일은 처음부터 시작하지 않으려고 한다. 그러나 실패가 반드시 ( ㉠ ). 실패를 통해 자신의 부족한 점을 발견하고 더 좋은 방법을 찾을 수 있기 때문이다. 실제로 많은 발명품은 여러 번의 실패를 거친 끝에 만들어졌다. 그러므로 실패했을 때는 좌절하기보다는 ( ㉡ ).',
+ 'Odamlar muvaffaqiyatsizlikni yomon deb, xavfli ishni boshlamaydi. Ammo muvaffaqiyatsizlik albatta ( ㉠ ), chunki u orqali kamchiligimizni topib, yaxshiroq yo‘l izlaymiz. Shuning uchun omadsizlikda tushkunlikka tushgandan ko‘ra ( ㉡ ).', '나쁜 것은 아니다', '그 원인을 찾아보는 것이 중요하다'),
+essay('53-c', '자료 설명하기: 전자책 이용', '‘전자책 이용률의 변화’에 대해 아래의 자료를 모두 활용하여 쓰시오.\n\n조사 기관: 독서문화연구소 (가상 자료)', '“Elektron kitobdan foydalanish o‘zgarishi” haqida barcha ma’lumot asosida yozing.',
+ [{title:'전자책 이용률',unit:'%',data:[['2015년',10],['2020년',25],['2025년',43]]},{title:'2025년 이용 이유',unit:'%',data:[['휴대 편리',48],['저렴한 가격',31],['빠른 구매',16],['기타',5]]}],
+ [['증가 원인','스마트 기기의 보급, 전자책 종류의 증가'],['전망','2030년에는 60%에 이를 것']],
+ '독서문화연구소의 조사에 따르면 전자책 이용률은 2015년 10%에서 2020년 25%로 늘었고 2025년에는 43%로 크게 증가했다. 2025년 전자책을 이용하는 이유로는 휴대가 편리하다는 응답이 48%로 가장 많았으며 저렴한 가격이 31%, 빠른 구매가 16%, 기타가 5%였다. 이처럼 이용률이 높아진 원인은 스마트 기기가 널리 보급되고 전자책의 종류가 늘었기 때문이다. 앞으로 2030년에는 이용률이 60%에 이를 것으로 전망된다.'),
+essay('53-d', '자료 설명하기: 외국인 관광객', '‘외국인 관광객의 변화’에 대해 아래의 자료를 모두 활용하여 쓰시오.\n\n조사 기관: 관광정책연구원 (가상 자료)', '“Xorijlik sayyohlar sonining o‘zgarishi” haqida barcha ma’lumot asosida yozing.',
+ [{title:'외국인 관광객 수',unit:'만 명',data:[['2021년',100],['2023년',1100],['2025년',1800]]},{title:'2025년 방문 목적',unit:'%',data:[['관광·휴가',62],['사업',18],['유학·연수',12],['기타',8]]}],
+ [['증가 원인','한국 문화의 인기, 항공편 확대'],['과제','다양한 언어 안내 서비스 필요']],
+ '관광정책연구원의 조사에 따르면 외국인 관광객 수는 2021년 100만 명에서 2023년 1100만 명으로 급증했고 2025년에는 1800만 명에 달했다. 2025년의 방문 목적을 살펴보면 관광·휴가가 62%로 가장 높았고 사업이 18%, 유학·연수가 12%, 기타가 8%로 나타났다. 이렇게 관광객이 늘어난 원인으로는 한국 문화의 인기와 항공편 확대를 들 수 있다. 앞으로는 다양한 언어로 안내하는 서비스를 마련해야 할 것이다.'),
+essay('53-e', '자료 설명하기: 재택근무', '‘재택근무의 현황’에 대해 아래의 자료를 모두 활용하여 쓰시오.\n\n조사 기관: 직장문화연구소 (가상 자료)', '“Uydan ishlash holati” haqida barcha ma’lumot asosida yozing.',
+ [{title:'재택근무 직장인 비율',unit:'%',data:[['2019년',5],['2022년',28],['2025년',22]]},{title:'재택근무의 장점',unit:'%',data:[['출퇴근 시간 절약',55],['자유로운 시간 활용',30],['업무 집중',15]]}],
+ [['2022년 증가 원인','감염병 유행, 화상 회의 기술의 발달'],['2025년 감소 원인','직원 간 소통의 어려움']],
+ '직장문화연구소의 조사 결과 재택근무를 하는 직장인의 비율은 2019년 5%에서 2022년 28%로 크게 늘었으나 2025년에는 22%로 다소 줄었다. 재택근무의 장점으로는 출퇴근 시간 절약이 55%로 가장 많았고 자유로운 시간 활용이 30%, 업무 집중이 15%였다. 2022년에 비율이 늘어난 것은 감염병 유행과 화상 회의 기술의 발달 때문이다. 반면 2025년에 감소한 원인은 직원 간 소통의 어려움인 것으로 보인다.')
+];})());
+QUESTIONS.sort((x, y) => x.id.localeCompare(y.id));
+</script>
+<script>
+'use strict';
+// Google Apps Script "Web app" havolasini shu yerga qo'ying (.../exec)
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbz2fVqCcY9og3EMGuLhLkDdsclw9XhvVHgw48gKYqmhsSDfQltw3N7vvSJY8IBp31vQqA/exec';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem = {};
+const load = (k, d) => { try { const v = localStorage.getItem('nsk_w_' + k); return v ? JSON.parse(v) : (mem[k] ?? d); } catch { return mem[k] ?? d; } };
+const store = (k, v) => { mem[k] = v; try { localStorage.setItem('nsk_w_' + k, JSON.stringify(v)); return true; } catch { return false; } };
+const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+
+let q = QUESTIONS[0], tick = null, left = 0, endAt = 0;
+
+function chart(c) {
+  const max = Math.max(...c.data.map(d => d[1]));
+  return `<div class="chart"><b class="ko">${esc(c.title)}</b> <span class="mut">(${esc(c.unit)})</span>` +
+    c.data.map(([l, v]) => `<div class="bar"><span>${esc(l)}</span><span><i style="width:${v / max * 100}%"></i></span><b>${v}</b></div>`).join('') + '</div>';
+}
+
+function answer() {
+  return q.type === 'blank' ? { a: $('a').value, b: $('b').value } : { text: $('text').value };
+}
+function count() {
+  const n = s => [...s.replace(/\n/g, '')].length;
+  const v = answer();
+  // Namunaviy javob faqat o'quvchi yozib bo'lgach ochiladi
+  const done = q.type === 'blank' ? [v.a, v.b].every(s => /[가-힣]/.test(s)) : n(v.text) >= 200 && /[가-힣]/.test(v.text);
+  const open = done && (!SHEET_URL || load('sent_' + q.id, false));
+  $('model').classList.toggle('hide', !open);
+  $('lock').classList.toggle('hide', open);
+  if (!open) { $('model').open = false; document.querySelectorAll('.self').forEach(c => c.checked = false); $('selfsum').textContent = ''; }
+  if (q.type === 'blank') { $('count').textContent = `Belgilar: ㉠ ${n(v.a)} · ㉡ ${n(v.b)}`; return; }
+  const all = n(v.text), bare = v.text.replace(/\s/g, '').length;
+  $('count').textContent = `${all} belgi (bo‘sh joy bilan) · ${bare} (bo‘sh joysiz) · Talab: 200–300`;
+  $('count').className = 'mut' + (all > 300 ? ' over' : '');
+}
+function saveDraft() { return store('draft_' + q.id, answer()); }
+
+function stopTimer() {
+  if (!tick) return;
+  clearInterval(tick); tick = null;
+  left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+  store('time_' + q.id, left); $('start').textContent = 'Davom etish';
+}
+function showTime() {
+  $('time').textContent = '⏱ ' + fmt(left) + (left === 0 ? ' — vaqt tugadi' : '');
+  $('time').className = 'timer' + (left < 60 ? ' over' : '');
+}
+
+function select(id) {
+  stopTimer();
+  q = QUESTIONS.find(x => x.id === id);
+  $('qlist').innerHTML = QUESTIONS.map(x => `<button data-q="${x.id}" class="${x === q ? 'on' : ''}">${x.no}-savol (${QUESTIONS.filter(y => y.no === x.no).indexOf(x) + 1})</button>`).join('');
+  $('question').innerHTML = `<h2>${q.no}. <span class="ko">${esc(q.title)}</span></h2>
+    <p class="ko"><b>${esc(q.instr.ko)}</b></p><p class="mut">${esc(q.instr.uz)}</p><p class="ko">${esc(q.ko)}</p>
+    ${q.charts ? `<div class="charts">${q.charts.map(chart).join('')}</div>` : ''}
+    ${q.notes ? q.notes.map(n => `<p class="ko"><b>${esc(n[0])}:</b> ${esc(n[1])}</p>`).join('') : ''}
+    <details><summary>O‘zbekcha tarjimasi</summary><p style="white-space:pre-wrap">${esc(q.uz)}</p></details>
+    <p class="mut" id="lock">🔒 Namunaviy javob ${q.type === 'blank' ? '㉠ va ㉡ ni to‘ldirgandan' : 'kamida 200 belgi yozgandan'} ${SHEET_URL ? 'va o‘qituvchiga yuborgandan ' : ''}keyin ochiladi.</p>
+    <details id="model" class="hide"><summary>Namunaviy javobni ko‘rish</summary>
+    <p class="ko good">${q.type === 'blank' ? `㉠ ${esc(q.model.a)}\n㉡ ${esc(q.model.b)}` : esc(q.model.text)}</p>
+    <p class="mut">Bu yagona to‘g‘ri javob emas.</p>
+    <h3>O‘zingizni tekshiring</h3>
+    ${(q.type === 'blank'
+      ? ['Javobim ma’nosi matnga mos', 'Gap oxiri matn uslubiga mos (-습니다 yoki -ㄴ/는다)', 'Oldingi va keyingi gapga to‘g‘ri bog‘lanadi', 'Qo‘shimcha va imloni tekshirdim']
+      : ['200–300 belgi oralig‘ida', 'Barcha raqam va ma’lumotni to‘g‘ri yozdim', 'O‘zgarish, taqqoslash, sabab, prognoz yoki muammoni yoritdim', '-ㄴ/는다 uslubida yozdim', 'Shaxsiy fikr va sarlavha qo‘shmadim']
+    ).map(t => `<label style="display:block"><input type="checkbox" class="self"> ${t}</label>`).join('')}
+    <p id="selfsum" role="status"></p></details>`;
+  $('inputs').innerHTML = q.type === 'blank'
+    ? `<label>㉠<input type="text" id="a" lang="ko" maxlength="200" autocomplete="off"></label><label>㉡<input type="text" id="b" lang="ko" maxlength="200" autocomplete="off"></label>`
+    : `<label for="text">Javobingiz</label><textarea id="text" lang="ko" maxlength="1000" placeholder="여기에 답을 쓰세요."></textarea>`;
+  const d = load('draft_' + q.id, {});
+  for (const k of ['a', 'b', 'text']) if ($(k)) $(k).value = d[k] || '';
+  left = load('time_' + q.id, q.minutes * 60);
+  $('start').textContent = 'Boshlash';
+  $('status').textContent = '';
+  showTime(); count();
+}
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.q) select(b.dataset.q);
+});
+function reset() {
+  stopTimer();
+  store('draft_' + q.id, {}); store('sent_' + q.id, false); store('time_' + q.id, q.minutes * 60);
+  select(q.id);
+}
+$('question').addEventListener('change', () => {
+  const all = document.querySelectorAll('.self'), n = [...all].filter(c => c.checked).length;
+  $('selfsum').textContent = `Belgilandi: ${n} / ${all.length}` + (n === all.length ? ' ✅' : '');
+});
+$('inputs').addEventListener('input', () => { count(); saveDraft(); });
+$('save').onclick = () => { $('status').textContent = saveDraft() ? 'Javob saqlandi.' : 'Brauzer saqlashga ruxsat bermadi.'; };
+$('retry').onclick = () => { if (confirm('Javob maydoni tozalansinmi?')) reset(); };
+$('start').onclick = () => {
+  if (tick) return stopTimer();
+  if (left <= 0) return;
+  endAt = Date.now() + left * 1000;
+  $('start').textContent = 'To‘xtatish';
+  tick = setInterval(() => {
+    left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000)); showTime();
+    store('time_' + q.id, left);
+    if (!left) { stopTimer(); $('start').textContent = 'Boshlash'; }
+  }, 500);
+};
+$('treset').onclick = () => { stopTimer(); left = q.minutes * 60; store('time_' + q.id, left); $('start').textContent = 'Boshlash'; showTime(); };
+window.addEventListener('pagehide', stopTimer);
+
+// O'quvchining shaxsiy kodi: faqat o'z javoblarini ko'rishi uchun
+let who = '';
+try { who = JSON.parse(localStorage.getItem('kim')) || ''; } catch {}
+const codeKey = who ? 'student_' + who : 'student';
+let student = load(codeKey, '');
+if (!student) {
+  student = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  store(codeKey, student);
+}
+$('name').value = load('name', '');
+
+$('send').onclick = async () => {
+  const qid = q.id, v = answer(), name = $('name').value.trim();
+  const label = q.no + '-savol: ' + q.title;
+  const text = q.type === 'blank' ? `㉠ ${v.a.trim()}\n㉡ ${v.b.trim()}` : v.text.trim();
+  if (!SHEET_URL) return void ($('status').textContent = 'Yuborish hali sozlanmagan (SHEET_URL bo‘sh).');
+  if (!name) return void ($('status').textContent = 'Ismingizni yozing.');
+  if (!/[가-힣]/.test(text)) return void ($('status').textContent = 'Avval javobni koreys tilida yozing.');
+  store('name', name); saveDraft(); stopTimer();
+  $('send').disabled = true; $('status').textContent = 'Yuborilmoqda…';
+  try {
+    // text/plain: Apps Script uchun brauzerning qo'shimcha so'rovi kerak bo'lmaydi
+    const res = await fetch(SHEET_URL, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ name, student, question: label, answer: text }) });
+    if (!(await res.json()).ok) throw new Error();
+    store('sent_' + qid, true);
+    if (q.id === qid) count();
+    $('status').textContent = 'Yuborildi ✅ O‘qituvchi tekshirgach, baho “Yuborganlarim” bo‘limida chiqadi.';
+  } catch {
+    $('status').textContent = 'Yuborilmadi. Internetni tekshirib, qayta urinib ko‘ring.';
+  }
+  $('send').disabled = false;
+};
+
+async function showMine() {
+  const box = $('mine');
+  if (!SHEET_URL) return void (box.innerHTML = '<p class="card">Yuborish hali sozlanmagan.</p>');
+  box.innerHTML = '<p class="card">Yuklanmoqda…</p>';
+  try {
+    const data = await (await fetch(SHEET_URL + '?student=' + student)).json();
+    if (!data.ok) throw new Error();
+    box.innerHTML = data.rows.length ? data.rows.map(r => `<div class="card"><b class="ko">${esc(r.question)}</b>
+      <div class="mut">${esc(new Date(r.date).toLocaleString('uz-UZ'))}</div><p class="ko">${esc(r.answer)}</p>
+      ${r.score || r.comment ? `<p class="good"><b>Ball: ${esc(r.score || '—')}</b></p><p>${esc(r.comment)}</p>` : '<p class="mut">⏳ Hali baholanmagan</p>'}</div>`).join('')
+      : '<p class="card">Hali javob yubormagansiz.</p>';
+  } catch {
+    box.innerHTML = '<p class="card">Yuklab bo‘lmadi. Qayta urinib ko‘ring.</p>';
+  }
+}
+function tab(mine) {
+  $('mine').classList.toggle('hide', !mine); $('practice').classList.toggle('hide', mine);
+  $('tabMine').classList.toggle('on', mine); $('tabPractice').classList.toggle('on', !mine);
+  if (mine) showMine();
+}
+$('tabMine').onclick = () => tab(true);
+$('tabPractice').onclick = () => tab(false);
+select((QUESTIONS.find(x => String(x.no) === location.hash.slice(1)) || q).id);
+</script>
+<script src="auth.js"></script>
+</body>
+</html>
