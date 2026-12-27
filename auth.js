@@ -1,6 +1,6 @@
 (function () {
   // Ruxsat jadvalining "Web app" manzilini qo'shtirnoq ichiga qo'ying
-  const URL_RUXSAT = "https://script.google.com/macros/s/AKfycbxhvUa0_uLCwPNTroLNZxwD7exgy9Rbdm48jtTf8cA3rPM4uZetdvkOTwRbC_A_la5J_w/exec";
+  const URL_RUXSAT = "https://script.google.com/macros/s/AKfycbzouq7uXHeUXFOpcUR4LyYPgHKu8zMVkiAlVd1q3Z48bAfjcpHQy0mKzdRrSMod8ajyQQ/exec";
 
   const read = () => { try { return JSON.parse(localStorage.getItem("nsk_kirish")); } catch (e) { return null; } };
   const others = () => [...document.body.children].filter(x => x !== screen);
@@ -28,7 +28,9 @@
 
   async function ask(data) {
     const r = await fetch(URL_RUXSAT, { method: "POST", body: JSON.stringify(data) });
-    return (await r.json()).status;
+    const answer = await r.json();
+    if (answer.status === "server") { say("Server xatosi: " + answer.message); throw new Error("server"); }
+    return answer.status;
   }
 
   function open(login) {
@@ -50,10 +52,10 @@
   async function enter(user) {
     say("Tekshirilmoqda…");
     try {
-      const status = await ask({ action: "login", login: user.login, hash: user.hash });
+      const status = await ask({ action: "login", login: user.login, hash: user.hash, page: location.pathname.split("/").pop() || "index.html" });
       if (status === "ok") { localStorage.setItem("nsk_kirish", JSON.stringify(user)); open(user.login); }
       else say(status === "kutish" ? "O‘qituvchi hali ruxsat bermagan." : "Login yoki parol noto‘g‘ri.");
-    } catch (e) { say("Ulanib bo‘lmadi. Qayta urinib ko‘ring."); }
+    } catch (e) { if (e.message !== "server") say("Ulanib bo‘lmadi. Qayta urinib ko‘ring."); }
   }
 
   form.onsubmit = async e => {
@@ -69,7 +71,7 @@
     try {
       const status = await ask({ action: "register", login, hash, name, group });
       say(status === "yuborildi" ? "So‘rov yuborildi. Ruxsatdan keyin “Kirish”ni bosing." : status === "band" ? "Bu login band." : "Ma’lumotni tekshiring.");
-    } catch (err) { say("Yuborilmadi. Qayta urinib ko‘ring."); }
+    } catch (err) { if (err.message !== "server") say("Yuborilmadi. Qayta urinib ko‘ring."); }
   };
 
   const saved = read();
