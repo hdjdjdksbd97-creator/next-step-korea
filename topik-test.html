@@ -192,7 +192,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},
 let ism=get('ism',''),heard=false;
 const back='<button onclick=home()>← Bosh sahifa</button>';
 function start(){$('m').innerHTML=`<div class=c><h2>시작이 반이다! 토픽 합격, 오늘부터!</h2><p>Boshlash — ishning yarmi.</p><input id=n placeholder="Ism familiyangiz" value="${ism.replace(/["<>&]/g,'')}"><p><button onclick="ism=$('n').value.trim().replace(/[<>&]/g,'');if(ism){set('ism',ism);home()}">Kirish</button></p></div><p align=center>Ishlab chiqaruvchi: <b>Turniyozova Rayxon</b></p>`}
-function home(){$('m').innerHTML=`<h1>합격 레시피</h1><h2>안녕하세요, ${ism}!</h2><div class=g>`+[['📘 Grammatika','gram()'],['🔁 Sinonimlar','syn()'],['🎧 Listening','lis()'],['📖 Reading','read()'],['📊 Natijalar va xatolar','res()']].map(x=>`<button class=c onclick=${x[1]}>${x[0]}</button>`).join('')+`</div><p align=center>Ishlab chiqaruvchi: <b>Turniyozova Rayxon</b></p>`}
+function home(){$('m').innerHTML=`<p><a href=index.html>← Next Step Korea</a></p><h1>합격 레시피</h1><h2>안녕하세요!</h2><div class=g>`+[['📘 Grammatika','gram()'],['🔁 Sinonimlar','syn()'],['🎧 Listening','lis()'],['📖 Reading','read()'],['📊 Natijalar va xatolar','res()']].map(x=>`<button class=c onclick=${x[1]}>${x[0]}</button>`).join('')+`</div><p align=center>Ishlab chiqaruvchi: <b>Turniyozova Rayxon</b></p>`}
 function page(t,info,btn){$('m').innerHTML=back+`<div class=c><h2>${t}</h2>${info}<p><button id=go>${btn}</button></p></div><div id=q></div>`}
 function gram(){page('Grammatika (50 ta)','Avval kartani o‘qing, keyin test ishlang. 50 ta qiyin savol, aralash tartibda. Test boshlanganda kartalar yashiriladi.','Testni boshlash');
  $('q').innerHTML=G.map(g=>`<div class=c><b>${g[0]}</b> — ${g[1]}<br>${g[2].replace('[','<u>').replace(']','</u>')}<br><small>${g[3]}</small></div>`).join('');
@@ -218,13 +218,8 @@ function quiz(name,qs){let i=0,ok=0;const show=()=>{const q=qs[i],right=q[2][0];
   $('ck').onclick=()=>{if(++i<qs.length)show();else $('q').innerHTML=`<div class=c><h3>Natija: ${ok}/${qs.length}</h3></div>`}};
  $('q').firstChild.scrollIntoView()};show()}
 function res(){const x=get('log',[]).filter(r=>r.natija=='xato');$('m').innerHTML=back+`<div class=c><h2>Xatolar</h2><p>Bu yerda faqat shu qurilmadagi xatolar. Hamma o‘quvchilarniki Google Sheets’da yig‘iladi (${SHEET_URL?'ulangan':'hali ulanmagan'}).</p><div style=overflow:auto><table><tr><th>Ism<th>Test<th>Savol<th>Javob<th>To‘g‘ri</tr>${x.map(r=>`<tr><td>${r.ism}<td>${r.test}<td>${r.savol}<td>${r.javob}<td>${r.togri}`).join('')}</table></div></div>`}
-/* RUXSAT: o‘quvchi so‘raydi, siz jadvalda "ha" deb yozasiz */
-let uid=get('uid','');if(!uid){uid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);set('uid',uid)}
-function gate(){$('m').innerHTML=`<p><a href=index.html>← Next Step Korea</a></p><div class=c><h1>합격 레시피</h1><h2>🔐 Testga ruxsat</h2><p>Ism va telefon (yoki Telegram) yozib, ruxsat so‘rang. Tasdiqlangach “Tekshirish”ni bosing.</p><input id=gn placeholder="Ism familiya"><p><input id=gt placeholder="Telefon yoki @telegram"></p><button id=ask>Ruxsat so‘rash</button> <button id=chk>Tekshirish</button><p id=gm></p></div><p align=center>Ishlab chiqaruvchi: <b>Turniyozova Rayxon</b></p>`;
- const say=x=>$('gm').textContent=x;
- $('ask').onclick=()=>{const n=$('gn').value.trim(),a=$('gt').value.trim();if(!SHEET_URL)return say('Ruxsat tizimi hali ulanmagan.');if(!n||!a)return say('Ikkala maydonni to‘ldiring.');
-  fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({tur:'ruxsat',id:uid,ism:n,aloqa:a})}).then(()=>say('So‘rov yuborildi. Javobni kuting.')).catch(()=>say('Yuborilmadi, internetni tekshiring.'))};
- $('chk').onclick=()=>check(say)}
-async function check(say){if(!SHEET_URL)return;say('Tekshirilmoqda…');try{const d=await(await fetch(SHEET_URL+'?id='+encodeURIComponent(uid))).json();if(d.ok){ism=String(d.ism).replace(/[<>&"]/g,'');set('ism',ism);home()}else say('Hali ruxsat berilmagan.')}catch(e){say('Tekshirib bo‘lmadi, qayta urinib ko‘ring.')}}
-gate();check(x=>$('gm').textContent=x);
-</script></body></html>
+/* Kirish va ruxsat: saytdagi auth.js (o‘qituvchi profili) */
+document.addEventListener('click',()=>{ism=get('kim','')},true);
+ism=get('kim','');home();
+</script>
+<script src="auth.js"></script></body></html>
